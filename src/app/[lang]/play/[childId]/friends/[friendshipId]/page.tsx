@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/config/app";
 import { avatarById } from "@/config/characters";
 import { canWriteFreeText } from "@/config/friends";
-import { ageOf, levelOf } from "@/config/grades";
-import { gamesForLevel } from "@/games/registry";
+import { ageOf, lowerGrade, type Grade } from "@/config/grades";
+import { hosts } from "@/config/hosts";
+import { challengeGames } from "@/games/registry";
 import { getDictionary } from "@/i18n";
 import { fmt } from "@/i18n/format";
 import { requireChild } from "@/lib/kid";
@@ -40,8 +41,9 @@ export default async function FriendPage({ params }: PageProps<"/[lang]/play/[ch
     .eq("to_child", childId)
     .is("read_at", null);
 
-  const shared = Math.min(levelOf(child.grade), levelOf(friend.grade as Parameters<typeof levelOf>[0]));
-  const games = gamesForLevel(shared).map((g) => ({ id: g.id, icon: g.icon, color: g.color, title: g.title[lang] }));
+  // Si sfida sul programma del più piccolo dei due.
+  const shared = lowerGrade(child.grade, friend.grade as Grade);
+  const games = challengeGames(shared, lang).map((g) => ({ id: g.id, icon: g.skill.icon, color: hosts[g.skill.subject].color, title: g.skill.title[lang] }));
 
   return (
     <KidGate

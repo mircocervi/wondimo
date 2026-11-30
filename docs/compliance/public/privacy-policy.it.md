@@ -23,7 +23,7 @@ Mirco Cervi, [indirizzo], Italia — email: [EMAIL PRIVACY].
 | Cosa | Esempi | Perché | Base giuridica |
 |---|---|---|---|
 | **Il tuo account** | Email; se usi Google o Apple, l'identificativo dell'account; lingua; PIN dell'area genitore (salvato in forma cifrata e irreversibile) | Farti accedere e proteggere l'area genitore | Esecuzione del contratto (art. 6(1)(b) GDPR) |
-| **Il tuo consenso** | Data, ora e versione dell'informativa accettata | Dimostrare che hai dato il consenso | Obbligo legale / prova (art. 7(1) GDPR) |
+| **Il tuo consenso** | Data, ora, versione dei testi accettati ed elenco delle conferme che hai spuntato | Dimostrare che hai dato il consenso | Obbligo legale / prova (art. 7(1) GDPR) |
 | **Il profilo del bambino** | Soprannome, avatar, classe o fascia d'età, mascotte scelta, le tue impostazioni | Adattare giochi e assistente all'età | Il tuo consenso come genitore (art. 6(1)(a) e art. 8 GDPR; art. 2-quinquies Codice privacy; art. 4 L. 132/2025 sull'accesso dei minori di 14 anni all'IA) e contratto |
 | **Giochi e progressi** | Giochi fatti, livelli, punteggi, tempo di gioco | Far giocare il bambino, mostrarti i progressi, suggerirti il livello successivo | Contratto |
 | **Chat con l'assistente IA** | Le domande del bambino e le risposte dell'assistente | Rispondere alle domande in modo adatto all'età e mostrarti le conversazioni | Il tuo consenso + contratto |
@@ -47,7 +47,9 @@ Mirco Cervi, [indirizzo], Italia — email: [EMAIL PRIVACY].
 Se il bambino parla di temi come bullismo, abusi, autolesionismo o pericoli, l'assistente:
 1. risponde con gentilezza e lo invita a parlarne subito con un adulto di fiducia (te, un insegnante o un'altra persona grande), indicando anche un numero di aiuto gratuito per bambini (in Italia Telefono Azzurro 19696);
 2. non approfondisce l'argomento;
-3. **ti invia subito un avviso** nell'area genitore e un'email che non contiene dettagli sensibili.
+3. **ti invia subito un avviso** nell'area genitore e, per gli avvisi importanti o urgenti, un'email che non contiene dettagli.
+
+Lo stesso succede se scrive che non sta bene: tristezza forte, paura, dolore che dura, oppure un pericolo immediato. Per riconoscere queste frasi usiamo prima **regole fisse scritte da persone**, che funzionano anche se l'intelligenza artificiale non risponde, e poi un controllo automatico. Gli avvisi possono non accorgersi di tutto e possono dare falsi allarmi: sono un aiuto, non una garanzia.
 
 Non segnaliamo automaticamente nulla a terzi. [⚠️ DA VERIFICARE la procedura per i contenuti illeciti]
 
@@ -61,7 +63,7 @@ Non segnaliamo automaticamente nulla a terzi. [⚠️ DA VERIFICARE la procedura
 | Supabase Inc. | Database e accesso all'account | Server UE (Francoforte); società USA, trasferimenti protetti da Clausole Contrattuali Standard |
 | OpenRouter Inc. | Smista le richieste verso il modello di IA | [⚠️ DA VERIFICARE: endpoint UE; società USA; Clausole Contrattuali Standard] |
 | Mistral AI SAS | Modelli di IA, trascrizione della voce, moderazione | UE (Francia) |
-| [Fornitore email] | Invio di email di accesso e avvisi | [⚠️ DA DECIDERE] |
+| Brevo (Sendinblue SAS) | Invio delle email di accesso e degli avvisi (senza dettagli) | UE (Francia) [⚠️ DA VERIFICARE] |
 
 - **Google o Apple**, se scegli di accedere con il loro account: in quel caso sono titolari autonomi per i dati del tuo account Google/Apple.
 - **Autorità**, solo se la legge lo impone.

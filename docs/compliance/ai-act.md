@@ -105,6 +105,8 @@ Non è obbligatoria ex art. 14 (non è alto rischio), ma va adottata per la natu
 | Gateway | OpenRouter Inc. (non è fornitore di IA: intermediario tecnico) | |
 | Valutazioni interne | Benchmark di sicurezza per lingua e fascia d'età prima di ogni cambio di modello | Da fare |
 
+**Aggiornamento del 29/11/2026.** Modelli in uso: risposte `mistralai/mistral-small-2603` (riserva `ministral-14b-2512`), classificatore `ministral-8b-2512` (riserva `mistral-small-2603`), tutti sull'endpoint `mistral/eu`; il codice rifiuta i modelli non Mistral. I giochi (compresi quelli di arte, musica e logica) **non usano IA**: contenuti scritti da noi e generati da regole, quindi restano fuori dall'art. 50. Le stelle dei giochi contano le prove riuscite e non sono un voto; "Oggi per te" propone giochi a rotazione con una regola deterministica documentata nel codice (`dailyPicks`), coerente con i vincoli V1, V2 e V6. Valutata e non adottata l'IA locale di Apple (vedi `subprocessors.md`).
+
 ## 8. Alfabetizzazione IA (art. 4, come modificato)
 - Il titolare (e in futuro personale e collaboratori) segue una formazione documentata su: funzionamento e limiti degli LLM, rischi per i minori, procedure di sicurezza. Registro della formazione.
 - Per gli utenti (non obbligatorio, ma coerente con la missione): una sezione "Come funziona l'IA" per genitori e una versione per bambini (vedi `public/children-notice.*.md`), oltre a microcopy nel chatbot ("Posso sbagliare! Controlliamo insieme?").

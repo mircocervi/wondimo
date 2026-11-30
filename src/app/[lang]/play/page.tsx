@@ -3,18 +3,23 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/config/app";
 import { avatarById } from "@/config/characters";
 import { getDictionary } from "@/i18n";
+import { fmt } from "@/i18n/format";
 import { requireFamily } from "@/lib/family";
 
 export default async function WhoPlays({ params }: PageProps<"/[lang]/play">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = await getDictionary(lang);
-  const { children } = await requireFamily(lang);
+  const { children, supabase } = await requireFamily(lang);
+  // Escalation: se c'è un avviso non letto, il genitore lo vede appena prende in mano il dispositivo.
+  const { count: unseen } = await supabase.from("safety_alerts").select("id", { count: "exact", head: true }).is("seen_at", null).neq("severity", "info");
 
   return (
     <main className="safe-area no-select flex min-h-dvh flex-col">
       <div className="flex justify-end">
-        <Link href={`/${lang}/parent`} className="btn btn-ghost !min-h-11 !px-4 !text-base">🔒 {t.kid.parentArea}</Link>
+        <Link href={`/${lang}/parent`} className={`btn !min-h-11 !px-4 !text-base ${unseen ? "btn-coral" : "btn-ghost"}`}>
+          {unseen ? <span aria-label={fmt(t.parent.newAlerts, { n: String(unseen) })}>🔔 {unseen}</span> : "🔒"} {t.kid.parentArea}
+        </Link>
       </div>
       <div className="flex flex-1 flex-col items-center justify-center gap-10 py-6">
         <h1 className="font-display text-4xl font-extrabold sm:text-5xl">{t.kid.whoPlays}</h1>

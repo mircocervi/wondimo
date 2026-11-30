@@ -175,3 +175,20 @@ Consenso del genitore (art. 6.1.a e art. 8 GDPR), raccolto per ciascuna amicizia
 - DSA art. 28 (protezione dei minori sulle piattaforme online): ⚠️ DA VERIFICARE se un servizio a cerchia chiusa approvata dai genitori rientra nella definizione di piattaforma online.
 - UK Online Safety Act (servizio user-to-user): ⚠️ DA VERIFICARE prima del lancio nel Regno Unito.
 - Procedura di segnalazione e gestione degli incidenti tra minori: integrare `incident-response.md`.
+
+## Addendum B — Giochi per classe, escalation al genitore, consensi (29/11/2026)
+
+**Che cosa cambia.** (1) Giochi organizzati sul programma scolastico per classe, con personaggi per materia e giochi creativi. (2) Escalation al genitore rafforzata: regole fisse prima del modello, categoria "malessere", email neutra, campanella. (3) Consensi: nove conferme separate, registro delle accettazioni, nuova conferma a ogni cambio di versione; bozza delle condizioni d'uso.
+
+**Rischi nuovi o modificati**
+| # | Rischio | Valutazione | Misure |
+|---|---|---|---|
+| R-B1 | Falso senso di sicurezza del genitore ("se c'è un problema mi avvisano") | Medio | Testo esplicito in iscrizione, condizioni d'uso §6 e landing: gli avvisi sono un aiuto, non una garanzia; regole provate a ogni rilascio |
+| R-B2 | Mancato avviso per una frase non prevista dalle regole e non capita dal classificatore | Medio-alto | Due strati indipendenti; regole volutamente larghe; casi di prova versionati; red-teaming §8 della safety policy ancora da completare ⚠️ |
+| R-B3 | Avviso al genitore quando il genitore è la fonte del problema (già R7) | Alto, invariato | Risposta al bambino che indica anche adulti diversi dal genitore e la linea d'ascolto; email senza dettagli; decisione ancora aperta ⚠️ |
+| R-B4 | Troppi avvisi per tristezze normali (stanchezza del genitore) | Basso | I segnali lievi restano "informativi": niente email, niente campanella |
+| R-B5 | La categoria "malessere" rivela dati sulla salute | Medio | Consenso esplicito dedicato (art. 9(2)(a)); conservazione 90 giorni; email senza contenuti |
+| R-B6 | I giochi a stelle spingono a giocare troppo o vengono letti come voti | Basso | Nessun voto, nessuna classifica pubblica, nessuna serie giornaliera, nessuna notifica; "Oggi per te" è solo un suggerimento che ruota; limiti di tempo del genitore invariati |
+| R-B7 | Disegni o storie con dati personali | Basso | Non lasciano il dispositivo; le storie si raccontano a voce a chi è vicino, senza microfono |
+
+**Conclusione.** Nessun nuovo fornitore di AI. Resta valida la limitazione "solo dati di test" finché non sono chiusi i punti bloccanti sui fornitori. ⚠️ DA RIVEDERE dal DPO insieme alla bozza delle condizioni d'uso.

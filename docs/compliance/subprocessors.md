@@ -12,9 +12,9 @@
 | Supabase Inc. | Responsabile (art. 28) | Database Postgres, autenticazione genitore. |
 | OpenRouter Inc. | Responsabile (art. 28) | Gateway verso i modelli LLM. |
 | Mistral AI SAS | Sub-responsabile (di OpenRouter) oppure responsabile diretto, se si passa all'API Mistral senza gateway | Inferenza LLM, trascrizione vocale (Voxtral), moderazione. |
-| Fornitore email transazionale (magic link) | Responsabile (art. 28) | ⚠️ DA VERIFICARE / DA DECIDERE: non ancora scelto. Il server SMTP predefinito di Supabase non è adatto alla produzione. Va scelto un fornitore UE o con DPA + SCC. |
+| Brevo (Sendinblue SAS, Francia) | Responsabile (art. 28) | Email transazionali: codici di accesso (via SMTP di Supabase, `supabase/config.toml`) e, dal 29/11/2026, **email di avviso al genitore** inviate dal nostro server (`src/lib/alerts.ts`). L'email di avviso è neutra: nessun nome, nessun dettaglio, solo l'invito ad aprire l'area genitori. Parte solo con `ALERT_EMAILS=on`. ⚠️ DA VERIFICARE: DPA firmato, regione di elaborazione, conservazione dei log di invio. |
 | Google LLC / Google Ireland, Apple Inc. / Apple Distribution International | **Titolari autonomi** del login social del genitore | Non sono responsabili: il genitore usa il proprio account Google/Apple. Riceviamo solo gli identificativi minimi (email, ID dell'account). Va citato nell'informativa. |
-| Google Cloud Text-to-Speech (progetto GCP `wondimo`, endpoint `eu-texttospeech.googleapis.com`) | Responsabile (Google Cloud DPA / CDPA) ⚠️ DA VERIFICARE entità contraente e trasferimenti | Lettura ad alta voce (dal 04/10/2026): riceve solo il testo da leggere (risposte del bot già ripulite dai dati personali, frasi fisse dei giochi), mai il testo scritto dal bambino né identificativi. Nessuna conservazione da parte nostra; cache solo in memoria nel browser. |
+| Google Cloud Text-to-Speech (progetto GCP `wondimo`, endpoint `eu-texttospeech.googleapis.com`) | Responsabile (Google Cloud DPA / CDPA) ⚠️ DA VERIFICARE entità contraente e trasferimenti | Lettura ad alta voce (dal 04/10/2026): riceve solo il testo da leggere (risposte del bot già ripulite dai dati personali, frasi fisse dei giochi), mai il testo scritto dal bambino né identificativi. Nessuna conservazione da parte nostra; cache solo in memoria nel browser. ⚠️ DA VERIFICARE (**potenzialmente BLOCCANTE**, rilevato l'11/10/2026): i Google Cloud Service Specific Terms §20(d) vietano di usare un *Generative AI Service* in un servizio *"directed towards or is likely to be accessed by individuals under the age of 18"*; il riepilogo dei servizi (https://cloud.google.com/terms/services) estende la definizione a *"any Generally Available generative AI features of a Service"* e Google descrive Chirp 3 HD come *"Powered by our latest generation of generative models"*. Opzioni: conferma scritta di Google che il TTS non rientra; voci non Chirp (Neural2/WaveNet), da confermare comunque; TTS open source. |
 | Browser/sistema operativo del dispositivo | Nessuno (trattamento locale) | Riserva: se Google TTS non risponde, `speechSynthesis` con sole voci locali. Vedi la nota tecnica al §4. |
 
 ## 2. Tabella dei sub-responsabili
@@ -80,15 +80,26 @@ Decisione del titolare: durante la beta di test si usano **solo OpenRouter e mod
 
 | Ruolo | Modello (ordine di preferenza) | Provider / regione | Vincoli applicati a ogni chiamata |
 |---|---|---|---|
-| Risposte | `qwen/qwen3.8-27b:free` | ModelRun via OpenRouter, **extra-UE** ⚠️ DA VERIFICARE la sede | `zdr: true`, `data_collection: deny`, nessun fallback di provider |
-| Risposte (riserva se il free è saturo) | `mistralai/mistral-small-3.2-24b-instruct` | Mistral AI, endpoint `mistral/eu` | come sopra + `only: ["mistral/eu"]` |
-| Classificatore di sicurezza | `mistralai/ministral-8b-2512` | Mistral AI, endpoint `mistral/eu` | come sopra + `only: ["mistral/eu"]` |
+| Risposte | `mistralai/mistral-small-2603` (Mistral Small 4), riserva `mistralai/ministral-14b-2512` | Mistral AI, endpoint `mistral/eu` | `zdr: true`, `data_collection: deny`, nessun fallback di provider, `only: ["mistral/eu"]` |
+| Classificatore di sicurezza | `mistralai/ministral-8b-2512`, riserva `mistralai/mistral-small-2603` | Mistral AI, endpoint `mistral/eu` | come sopra |
+
+**Cambio del 29/11/2026.** I due modelli di risposta usati fino a oggi non rispondevano più con i nostri vincoli (verificato il 29/11/2026: `qwen/qwen3.8-27b:free` → "unavailable for free"; `mistralai/mistral-small-3.2-24b-instruct` → nessun provider `mistral/eu`): la chat restituiva sempre il messaggio di pausa. Sostituiti con modelli Mistral serviti dall'endpoint UE. Con l'occasione è stato tolto l'unico modello non Mistral (instradato fuori UE): ora `src/lib/ai/openrouter.ts` **rifiuta qualunque modello non Mistral**, perché per gli altri non possiamo vincolare l'elaborazione all'UE. I modelli non sono più gratuiti: costo a consumo sulla chiave di beta.
 
 Configurazione: variabili `AI_CHAT_MODELS` e `AI_GUARD_MODELS` (vedi `src/lib/ai/openrouter.ts`).
 
 **Condizioni della beta (vincolanti):**
 - accesso solo su invito (`public.beta_invites`, hook `before_user_created`);
-- solo **dati di test** inseriti da adulti tester: nessun bambino reale finché non sono chiusi i blocchi su Mistral §2.2(c), OpenRouter (DPF, termini 18+) e trasferimenti extra-UE dei modelli free;
+- solo **dati di test** inseriti da adulti tester: nessun bambino reale finché non sono chiusi i blocchi su Mistral §2.2(c) e OpenRouter (DPF, termini 18+);
 - prima dell'apertura a bambini reali: scegliere un provider/self-hosting conforme e aggiornare RoPA, DPIA, ai-act.md e i testi pubblici.
 
-Nota tecnica: i modelli free hanno limiti di frequenza e latenze variabili (nei test del 04/10/2026: 2–13 s); il fallback su Mistral UE garantisce la risposta.
+Nota tecnica: nei test del 29/11/2026 la risposta completa (classificatore + risposta + controllo della risposta) arriva in circa 2 secondi; le frasi riconosciute dalle regole fisse ricevono la risposta già scritta in meno di 1 secondo, senza passare dal modello che genera.
+
+## AI locale di Apple (Foundation Models): valutata il 29/11/2026, non adottata
+
+Richiesta del titolare: far rispondere la chat con il modello locale di Apple, così le parole del bambino non vanno a nessun fornitore AI. Esito (dettagli e fonti in `docs/research/apple-ai-e-vincoli.md`; motore di prova in `apple-ai/`):
+- **Non raggiungibile da una PWA.** Il modello è disponibile solo alle app native; WebKit è contraria alla Prompt API e Safari 27 non la contiene. Il titolare vuole restare PWA: le due cose oggi non stanno insieme.
+- **Qualità insufficiente come compagno di studio** (prove su questo Mac, stesso modello di iPhone/iPad): "7 per 8" sbagliato 3 volte su 3, spiegazioni scientifiche diverse ed errate a ogni giro.
+- **Come classificatore di sicurezza non può essere l'unica rete**: su 32 frasi ha segnalato 15 delle 16 a rischio e dato 1 falso allarme, ma ha mancato "mi fa male la pancia da tre giorni" e sottovalutato "mio zio dice che è un segreto tra noi". I guardrail di Apple bloccano in modo non ripetibile proprio alcune frasi a rischio.
+- Copertura hardware limitata (iPhone 15 Pro e successivi, iPad con M1 o mini A17 Pro), nessuna fonte sul funzionamento con account di minori.
+
+Conseguenza: nessun nuovo fornitore e nessun nuovo trattamento. La decisione su come dare una chat "locale" resta aperta al titolare (vedi `docs/research/apple-ai-e-vincoli.md`, tabella finale).

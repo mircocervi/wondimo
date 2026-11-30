@@ -1,5 +1,6 @@
 import "server-only";
 import { redirect } from "next/navigation";
+import { consentVersion } from "@/config/app";
 import { currentParent } from "@/lib/supabase/server";
 
 /** Genitore loggato con la sua riga `parents`; altrimenti rimanda al login. */
@@ -18,7 +19,8 @@ export async function requireParent(lang: string) {
 /** Come requireParent, ma pretende onboarding completato (consenso + PIN + almeno un figlio). */
 export async function requireFamily(lang: string) {
   const ctx = await requireParent(lang);
-  if (!ctx.parent.consent_at) redirect(`/${lang}/onboarding`);
+  // Senza il consenso alla versione in vigore dei testi non si entra né nell'area bambini né in quella genitori.
+  if (!ctx.parent.consent_at || ctx.parent.consent_version !== consentVersion) redirect(`/${lang}/onboarding`);
   const { data: children } = await ctx.supabase
     .from("children")
     .select("id, nickname, avatar, grade, mascot, locale, chat_enabled")

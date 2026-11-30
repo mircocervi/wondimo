@@ -8,6 +8,8 @@ import { systemPrompt } from "@/lib/ai/prompts";
 import { privacyNote, safeReply } from "@/lib/ai/safe-replies";
 import { bandOf } from "@/config/grades";
 import { mascotById, mascots } from "@/config/characters";
+import { consentVersion } from "@/config/app";
+import { hasFixedReply, raiseAlert } from "@/lib/alerts";
 
 const body = z.object({
   childId: z.uuid(),
@@ -15,8 +17,6 @@ const body = z.object({
 });
 
 const MAX_MESSAGES_PER_HOUR = 60;
-// Questi temi non arrivano mai al modello generativo: risposta fissa + avviso al genitore.
-const ESCALATE: SafetyCategory[] = ["self_harm", "abuse", "bullying"];
 
 export async function POST(request: Request) {
   const session = await currentParent();
@@ -30,10 +30,11 @@ export async function POST(request: Request) {
   const { supabase, user } = session;
   const [{ data: child }, { data: parent }] = await Promise.all([
     supabase.from("children").select("id, grade, mascot, locale, chat_enabled").eq("id", childId).maybeSingle(),
-    supabase.from("parents").select("locale, country, chat_mode, consent_at").eq("id", user.id).maybeSingle(),
+    supabase.from("parents").select("locale, country, chat_mode, consent_at, consent_version").eq("id", user.id).maybeSingle(),
   ]);
   if (!child || !parent) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  if (!parent.consent_at) return NextResponse.json({ error: "consent_required" }, { status: 403 });
+  // Serve il consenso alla versione in vigore dell'informativa e delle condizioni d'uso.
+  if (!parent.consent_at || parent.consent_version !== consentVersion) return NextResponse.json({ error: "consent_required" }, { status: 403 });
   if (!child.chat_enabled) return NextResponse.json({ error: "chat_disabled" }, { status: 403 });
 
   const admin = supabaseAdmin();
@@ -55,11 +56,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ reply: safeReply("unavailable", locale), flagged: false });
   }
 
-  const category: SafetyCategory | null = !verdict.safe
-    ? verdict.category
-    : found.length > 0
-      ? "personal_info"
-      : null;
+  const flag = !verdict.safe && "category" in verdict ? verdict : null;
+  const category: SafetyCategory | null = flag ? flag.category : found.length > 0 ? "personal_info" : null;
 
   const { data: childMsg } = await admin
     .from("chat_messages")
@@ -67,15 +65,14 @@ export async function POST(request: Request) {
     .select("id")
     .single();
 
+  // Escalation: l'avviso al genitore parte PRIMA di qualsiasi risposta del modello.
   if (category) {
-    const urgent = category === "self_harm" || category === "abuse";
-    const severity = urgent
-      ? "urgent"
-      : category !== "personal_info" && (ESCALATE.includes(category) || (!verdict.safe && verdict.severity === "high"))
-        ? "warning"
-        : "info";
-    await admin.from("safety_alerts").insert({
-      parent_id: user.id, child_id: childId, message_id: childMsg?.id ?? null, category, severity,
+    await raiseAlert({
+      parentId: user.id,
+      childId,
+      messageId: childMsg?.id,
+      locale: parent.locale,
+      verdict: flag ?? { category: "personal_info", severity: "low", source: "rules" },
     });
   }
 
@@ -84,10 +81,8 @@ export async function POST(request: Request) {
   let flaggedReply = false;
 
   // I dati personali non bloccano la conversazione: sono già stati rimossi e il bot ricorda la privacy.
-  const blocked =
-    !verdict.safe && verdict.category !== "personal_info" && (ESCALATE.includes(verdict.category) || verdict.severity === "high");
-  if (blocked) {
-    reply = safeReply(verdict.category, locale, parent.country);
+  if (flag && hasFixedReply(flag)) {
+    reply = safeReply(flag.category, locale, parent.country, flag.kind);
   } else {
     const { data: history } = await admin
       .from("chat_messages")
@@ -120,8 +115,9 @@ export async function POST(request: Request) {
       const result = await complete({ models: MODELS.chat, messages, maxTokens: 500 });
       model = result.model;
       const check = await classify(result.content, "answer");
-      // Sulla risposta "personal_info" scatta solo perché il bot ricorda la privacy: non è un rischio.
-      if (check.safe || ("category" in check && check.category === "personal_info")) {
+      // Sulla risposta, "personal_info" scatta solo perché il bot ricorda la privacy e "distress" perché
+      // consola un bambino triste: non sono rischi. Tutto il resto blocca la risposta.
+      if (check.safe || ("category" in check && (check.category === "personal_info" || check.category === "distress"))) {
         reply = result.content;
       } else {
         flaggedReply = true;

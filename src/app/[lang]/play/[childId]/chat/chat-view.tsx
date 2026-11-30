@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { speak, stopSpeaking } from "@/lib/speech";
 import type { VoiceId } from "@/config/voices";
+import { Buddy, type Mood } from "@/components/buddy";
 
 type Msg = { id: string; role: "child" | "assistant"; content: string };
 
@@ -21,6 +22,7 @@ export function ChatView({ lang, childId, mascot, readAloud, enabled, initial, t
   const [messages, setMessages] = useState<Msg[]>(initial);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [mood, setMood] = useState<Mood>("idle");
   const bottom = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,6 +52,8 @@ export function ChatView({ lang, childId, mascot, readAloud, enabled, initial, t
     }
     setMessages((m) => [...m, { id: crypto.randomUUID(), role: "assistant", content: reply }]);
     setBusy(false);
+    setMood("happy");
+    setTimeout(() => setMood("idle"), 1200);
     if (readAloud) speak(reply, lang, mascot.id);
   }
 
@@ -57,7 +61,9 @@ export function ChatView({ lang, childId, mascot, readAloud, enabled, initial, t
     <main className="flex h-dvh flex-col" style={{ background: `linear-gradient(${mascot.color}66, var(--color-cream) 30%)` }}>
       <header className="safe-area flex items-center gap-3 !pb-3">
         <Link href={`/${lang}/play/${childId}`} className="btn btn-ghost !min-h-12 !w-12 !px-0 text-2xl" aria-label={t.back}>←</Link>
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl text-4xl" style={{ background: mascot.color }}>{mascot.emoji}</span>
+        <span className="flex h-16 w-16 items-center justify-center rounded-2xl" style={{ background: mascot.color }}>
+          <Buddy id={mascot.id} size={58} mood={busy ? "idle" : mood} />
+        </span>
         <div className="flex flex-col">
           <span className="font-display text-2xl font-extrabold">{mascot.name}</span>
           {/* Trasparenza AI Act art. 50: il bambino sa sempre che parla con un'AI */}
@@ -73,7 +79,7 @@ export function ChatView({ lang, childId, mascot, readAloud, enabled, initial, t
           ))}
           {busy && (
             <div className="flex items-center gap-3 text-ink-soft">
-              <span className="animate-bob text-3xl">{mascot.emoji}</span> {t.thinking}
+              <Buddy id={mascot.id} size={40} /> {t.thinking}
             </div>
           )}
           <div ref={bottom} />
@@ -118,7 +124,7 @@ function Bubble({ mascot, role, content, lang, listen }: { mascot: Props["mascot
   }
   return (
     <div className="animate-pop flex max-w-[92%] items-end gap-2 self-start">
-      <span className="text-3xl">{mascot.emoji}</span>
+      <Buddy id={mascot.id} size={42} still />
       <div className="card flex flex-col gap-2 rounded-bl-lg px-5 py-3">
         <p className="text-lg whitespace-pre-wrap">{content}</p>
         <button onClick={() => speak(content, lang, mascot.id)} className="w-fit text-sm font-bold text-brand">🔊 {listen}</button>

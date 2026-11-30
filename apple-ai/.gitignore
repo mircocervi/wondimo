@@ -1,0 +1,3 @@
+# Prodotti di build di SwiftPM
+.build/
+.swiftpm/

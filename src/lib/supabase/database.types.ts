@@ -136,6 +136,25 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"consent_records": {
+                  Row: {
+                    "country": string | null,"created_at": string,"id": string,"items": (string)[],"locale": string,"parent_id": string,"version": string
+                  }
+                  Insert: {
+                    "country"?: string | null,"created_at"?: string,"id"?: string,"items": (string)[],"locale": string,"parent_id": string,"version": string
+                  }
+                  Update: {
+                    "country"?: string | null,"created_at"?: string,"id"?: string,"items"?: (string)[],"locale"?: string,"parent_id"?: string,"version"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "consent_records_parent_id_fkey"
+      columns: ["parent_id"]
+isOneToOne: false
+      referencedRelation: "parents"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"friend_invites": {
                   Row: {
                     "child_id": string,"code": string,"created_at": string,"expires_at": string,"id": string,"parent_id": string,"used_at": string | null
@@ -250,13 +269,13 @@ isOneToOne: false
                   ]
                 },"safety_alerts": {
                   Row: {
-                    "category": Database["public"]['Enums']["safety_category"],"child_id": string,"created_at": string,"expires_at": string,"friend_message_id": string | null,"id": string,"message_id": string | null,"parent_id": string,"seen_at": string | null,"severity": Database["public"]['Enums']["alert_severity"]
+                    "category": Database["public"]['Enums']["safety_category"],"child_id": string,"created_at": string,"expires_at": string,"friend_message_id": string | null,"id": string,"message_id": string | null,"notified_at": string | null,"parent_id": string,"seen_at": string | null,"severity": Database["public"]['Enums']["alert_severity"],"source": string | null
                   }
                   Insert: {
-                    "category": Database["public"]['Enums']["safety_category"],"child_id": string,"created_at"?: string,"expires_at"?: string,"friend_message_id"?: string | null,"id"?: string,"message_id"?: string | null,"parent_id": string,"seen_at"?: string | null,"severity": Database["public"]['Enums']["alert_severity"]
+                    "category": Database["public"]['Enums']["safety_category"],"child_id": string,"created_at"?: string,"expires_at"?: string,"friend_message_id"?: string | null,"id"?: string,"message_id"?: string | null,"notified_at"?: string | null,"parent_id": string,"seen_at"?: string | null,"severity": Database["public"]['Enums']["alert_severity"],"source"?: string | null
                   }
                   Update: {
-                    "category"?: Database["public"]['Enums']["safety_category"],"child_id"?: string,"created_at"?: string,"expires_at"?: string,"friend_message_id"?: string | null,"id"?: string,"message_id"?: string | null,"parent_id"?: string,"seen_at"?: string | null,"severity"?: Database["public"]['Enums']["alert_severity"]
+                    "category"?: Database["public"]['Enums']["safety_category"],"child_id"?: string,"created_at"?: string,"expires_at"?: string,"friend_message_id"?: string | null,"id"?: string,"message_id"?: string | null,"notified_at"?: string | null,"parent_id"?: string,"seen_at"?: string | null,"severity"?: Database["public"]['Enums']["alert_severity"],"source"?: string | null
                   }
                   Relationships: [
                     {
@@ -296,7 +315,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "alert_severity": "info"|"warning"|"urgent","chat_mode": "socratic"|"direct","friend_message_kind": "sticker"|"phrase"|"text","friendship_status": "active"|"blocked","grade": "pre3"|"pre4"|"pre5"|"g1"|"g2"|"g3"|"g4"|"g5"|"m1"|"m2"|"m3","message_role": "child"|"assistant","safety_category": "self_harm"|"abuse"|"bullying"|"sexual"|"violence"|"dangerous"|"hate"|"personal_info"|"other"|"friend_report"
+            "alert_severity": "info"|"warning"|"urgent","chat_mode": "socratic"|"direct","friend_message_kind": "sticker"|"phrase"|"text","friendship_status": "active"|"blocked","grade": "pre3"|"pre4"|"pre5"|"g1"|"g2"|"g3"|"g4"|"g5"|"m1"|"m2"|"m3","message_role": "child"|"assistant","safety_category": "self_harm"|"abuse"|"bullying"|"sexual"|"violence"|"dangerous"|"hate"|"personal_info"|"other"|"friend_report"|"distress"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -416,7 +435,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "alert_severity": ["info", "warning", "urgent"],"chat_mode": ["socratic", "direct"],"friend_message_kind": ["sticker", "phrase", "text"],"friendship_status": ["active", "blocked"],"grade": ["pre3", "pre4", "pre5", "g1", "g2", "g3", "g4", "g5", "m1", "m2", "m3"],"message_role": ["child", "assistant"],"safety_category": ["self_harm", "abuse", "bullying", "sexual", "violence", "dangerous", "hate", "personal_info", "other", "friend_report"]
+            "alert_severity": ["info", "warning", "urgent"],"chat_mode": ["socratic", "direct"],"friend_message_kind": ["sticker", "phrase", "text"],"friendship_status": ["active", "blocked"],"grade": ["pre3", "pre4", "pre5", "g1", "g2", "g3", "g4", "g5", "m1", "m2", "m3"],"message_role": ["child", "assistant"],"safety_category": ["self_harm", "abuse", "bullying", "sexual", "violence", "dangerous", "hate", "personal_info", "other", "friend_report", "distress"]
           }
         }
 } as const

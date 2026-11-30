@@ -4,6 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 import { friendContext } from "@/lib/friends-api";
 import { redactPersonalData } from "@/lib/ai/pii";
 import { classify } from "@/lib/ai/safety";
+import { raiseAlert } from "@/lib/alerts";
 import { canWriteFreeText, isPhrase, isSticker, MAX_TEXT } from "@/config/friends";
 import { ageOf } from "@/config/grades";
 
@@ -50,11 +51,19 @@ export async function POST(request: Request) {
 
   const { clean, found } = redactPersonalData(content);
   const verdict = found.length
-    ? ({ safe: false, category: "personal_info", severity: "low" } as const)
+    ? ({ safe: false, category: "personal_info", severity: "low", source: "rules" } as const)
     : await classify(clean, "question");
 
   if (verdict.safe) {
     const { data } = await admin.from("friend_messages").insert({ ...base, content: clean }).select("id").single();
+    return NextResponse.json({ id: data?.id, delivered: true });
+  }
+
+  // "Sono triste", "ho paura": non fa male a chi lo riceve, quindi il messaggio arriva all'amico;
+  // il genitore di chi l'ha scritto però viene avvisato, come nella chat.
+  if ("category" in verdict && verdict.category === "distress") {
+    const { data } = await admin.from("friend_messages").insert({ ...base, content: clean, flag_category: "distress" }).select("id").single();
+    await raiseAlert({ parentId: friendship.myParent, childId, friendMessageId: data?.id, verdict });
     return NextResponse.json({ id: data?.id, delivered: true });
   }
 
@@ -66,14 +75,7 @@ export async function POST(request: Request) {
     .select("id")
     .single();
   if ("category" in verdict) {
-    const urgent = category === "self_harm" || category === "abuse";
-    await admin.from("safety_alerts").insert({
-      parent_id: friendship.myParent,
-      child_id: childId,
-      friend_message_id: msg?.id ?? null,
-      category,
-      severity: urgent ? "urgent" : verdict.severity === "high" ? "warning" : "info",
-    });
+    await raiseAlert({ parentId: friendship.myParent, childId, friendMessageId: msg?.id, verdict });
   }
   return NextResponse.json({ id: msg?.id, delivered: false });
 }

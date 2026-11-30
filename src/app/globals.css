@@ -169,3 +169,83 @@ a,
 .prose-kid th, .prose-kid td { border: 2px solid var(--color-line); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
 .prose-kid th { background: var(--color-cream); }
 .prose-kid code { background: var(--color-cream); padding: 0 0.3rem; border-radius: 0.4rem; }
+
+/* --- Giochi ------------------------------------------------------------------------------------ */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+.animate-float { animation: float 3.2s ease-in-out infinite; }
+
+@keyframes rise {
+  0% { transform: translateY(40%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.animate-rise { animation: rise 320ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+
+@keyframes burst {
+  0% { transform: scale(1); opacity: 1; }
+  60% { transform: scale(1.35); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.animate-burst { animation: burst 380ms ease-out both; }
+
+@keyframes hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-22px) scale(1.08); }
+}
+.animate-hop { animation: hop 420ms ease-out; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-7deg); }
+  75% { transform: rotate(7deg); }
+}
+.animate-wiggle { animation: wiggle 260ms ease-in-out 2; }
+
+@keyframes confetti {
+  0% { transform: translateY(-10vh) rotate(0); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(540deg); opacity: 0.9; }
+}
+.confetti { position: absolute; top: 0; animation: confetti linear both; pointer-events: none; }
+
+/* Carta del memory che si gira */
+.flip { perspective: 800px; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform 320ms ease; transform-style: preserve-3d; }
+.flip.is-open .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.25rem; }
+.flip-front { transform: rotateY(180deg); }
+
+/* Ombra di un disegno (gioco delle ombre) */
+.silhouette { filter: brightness(0) opacity(0.82); }
+
+/* Tessera, casella e pulsante di gioco */
+.tile {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 1.25rem; background: var(--color-paper); font-family: var(--font-display); font-weight: 700;
+  box-shadow: 0 5px 0 var(--color-line), inset 0 0 0 3px var(--color-line);
+  transition: transform 80ms ease, box-shadow 80ms ease, background 160ms ease;
+}
+.tile:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--color-line), inset 0 0 0 3px var(--color-line); }
+.tile-good { background: var(--color-mint); color: white; box-shadow: 0 5px 0 var(--color-mint-dark); }
+.tile-bad { background: var(--color-coral); color: white; box-shadow: 0 5px 0 var(--color-coral-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-rise, .animate-burst, .animate-hop, .animate-wiggle, .confetti { animation: none; }
+  .flip-inner { transition: none; }
+}
+
+/* Personaggi: battito di ciglia e lucina dell'antenna di Bo */
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+.buddy-blink { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+@keyframes glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.buddy-glow { animation: glow 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .buddy-blink, .buddy-glow { animation: none; }
+}

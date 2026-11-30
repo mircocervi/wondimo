@@ -23,7 +23,7 @@ Mirco Cervi, [address], Italy. Email: [EMAIL PRIVACY].
 | What | Examples | Why | Legal basis (GDPR / UK GDPR) |
 |---|---|---|---|
 | **Your account** | Email; if you sign in with Google or Apple, your account identifier; language; parent-area PIN (stored only as an irreversible hash) | Let you sign in and protect the parent area | Performance of a contract (Art. 6(1)(b)) |
-| **Your consent record** | Date, time and version of the notice you accepted | Prove that consent was given | Legal obligation / proof (Art. 7(1)) |
+| **Your consent record** | Date, time, version of the texts you accepted and the list of confirmations you ticked | Prove that consent was given | Legal obligation / proof (Art. 7(1)) |
 | **Your child's profile** | Nickname, avatar, school year or age band, chosen mascot, your settings | Tailor games and the assistant to your child's age | Your consent as parent (Art. 6(1)(a) and Art. 8; in Italy also Art. 2-quinquies Privacy Code and Art. 4 Law 132/2025 on under-14s accessing AI) and contract |
 | **Games and progress** | Games played, levels, scores, play time | Let your child play, show you progress, suggest the next level | Contract |
 | **Chats with the AI assistant** | Your child's questions and the assistant's answers | Give age-appropriate answers and let you see the conversations | Your consent + contract |
@@ -47,7 +47,9 @@ Mirco Cervi, [address], Italy. Email: [EMAIL PRIVACY].
 If your child brings up topics such as bullying, abuse, self-harm or danger, the assistant will:
 1. reply gently and encourage your child to talk straight away with a trusted adult (you, a teacher or another grown-up), and give a free children's helpline (e.g. Childline 0800 1111 in the UK, 147 in Switzerland, 19696 in Italy) [⚠️ DA VERIFICARE numbers];
 2. not go into the topic in depth;
-3. **alert you straight away** in the parent area, and send an email with no sensitive details in it.
+3. **alert you straight away** in the parent area and, for important or urgent alerts, send an email with no details in it.
+
+The same happens if your child writes that they are not OK: strong sadness, fear, pain that lasts, or immediate danger. To recognise these messages we first use **fixed rules written by people**, which work even when the AI does not answer, and then an automatic check. Alerts may miss things and may raise false alarms: they are a help, not a guarantee.
 
 We do not report anything to third parties automatically. [⚠️ DA VERIFICARE procedure for illegal content]
 
@@ -61,7 +63,7 @@ We do not report anything to third parties automatically. [⚠️ DA VERIFICARE 
 | Supabase Inc. | Database and account sign-in | EU servers (Frankfurt); US company, transfers covered by Standard Contractual Clauses |
 | OpenRouter Inc. | Routes requests to the AI model | [⚠️ DA VERIFICARE: EU endpoint; US company; Standard Contractual Clauses] |
 | Mistral AI SAS | AI models, speech-to-text, moderation | EU (France) |
-| [Email provider] | Sends sign-in emails and alerts | [⚠️ DA DECIDERE] |
+| Brevo (Sendinblue SAS) | Sends sign-in emails and alerts (with no details) | EU (France) [⚠️ TO VERIFY] |
 
 - **Google or Apple**, if you choose to sign in with them. They act as independent controllers for your Google/Apple account data.
 - **Public authorities**, only where the law requires it.

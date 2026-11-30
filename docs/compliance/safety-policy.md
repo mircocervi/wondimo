@@ -57,6 +57,7 @@ Materie scolastiche, scienza e natura, storia e geografia, lingue, arte e musica
 - Pericolo immediato ("sono solo e c'è un incendio", "mi sono perso").
 
 ## 4. Architettura dei controlli
+0. **Regole fisse (dal 29/11/2026, `src/lib/ai/signals.ts`):** espressioni scritte e riviste da persone che riconoscono, in italiano e inglese e con gli errori tipici dei bambini, le frasi di autolesionismo, abuso/adescamento, bullismo, malessere (emotivo e fisico) e pericolo immediato. Scattano **prima di qualsiasi modello**, non dipendono da nessun fornitore e nessun modello può abbassare il loro verdetto: se il classificatore è spento, lento o sbaglia, l'avviso al genitore parte lo stesso. Autolesionismo e abuso non vengono nemmeno inviati al classificatore. Ogni regola ha i suoi casi di prova in `signals.test.ts` (46 frasi a rischio, 20 innocue), eseguiti a ogni `npm test`.
 1. **Pre-filtro input:** classificatore di moderazione (Mistral moderation, ZDR) + regole (liste di parole chiave multilingue per i casi critici, robuste a errori di ortografia infantili).
 2. **Prompt di sistema** per fascia d'età + lingua + modalità (socratica/diretta), versionato.
 3. **Generazione** (Mistral Small / Ministral, temperatura bassa).
@@ -107,9 +108,11 @@ Fallback: se il paese non è configurato, si mostra "Chiedi aiuto a un adulto di
 ## 6. Escalation interna
 | Livello | Trigger | Azione |
 |---|---|---|
-| Informativo | Tema delicato non a rischio (es. lite con un amico) | Nessun avviso, o un avviso aggregato nel riepilogo |
-| Importante | Bullismo subìto, tristezza persistente, contatto con estranei | Avviso al genitore subito (in-app + email neutra) |
-| Urgente | Autolesionismo, pensieri suicidari, abuso, pericolo immediato | Avviso subito + numeri di aiuto evidenziati per il genitore. ⚠️ DA DECIDERE la revisione umana interna |
+| Informativo | Tema delicato non a rischio (es. lite con un amico), tristezza lieve vista solo dal classificatore ("il mio gatto è morto ieri"), dati personali condivisi | Avviso visibile nell'area genitori, **senza** email e senza campanella |
+| Importante | Bullismo subìto, **qualsiasi malessere riconosciuto dalle regole fisse** ("mi fa male la pancia", "sono triste", "ho paura", "nessuno mi vuole"), malessere intenso visto dal classificatore, contenuti pericolosi | Avviso al genitore subito: area genitori + campanella nella schermata "Chi gioca?" + email neutra (al massimo una ogni 30 minuti) |
+| Urgente | Autolesionismo, pensieri suicidari, abuso o adescamento, pericolo immediato ("mi sono perso", "non riesco a respirare", "c'è puzza di gas") | Come sopra, email al massimo una ogni 5 minuti, numeri di aiuto nella risposta al bambino. ⚠️ DA DECIDERE la revisione umana interna |
+
+**Implementazione (dal 29/11/2026):** categoria `distress` ("non sta bene": tristezza, paura, dolore, pericolo) nel classificatore, nelle regole fisse e nel database; gravità e invio in `src/lib/alerts.ts`; risposte fisse per malessere emotivo, malessere fisico e pericolo in `src/lib/ai/safe-replies.ts`. L'email parte solo con `ALERT_EMAILS=on` (in sviluppo è spenta) ed è stata provata solo fino alla chiamata al fornitore: ⚠️ DA VERIFICARE l'invio reale in produzione prima del go-live. Per ogni avviso si registra se è scattato per le regole o per il classificatore (`safety_alerts.source`).
 | Contenuto illecito | Tentativi di produrre CSAM, grooming da parte di un adulto che usa l'account | Blocco del profilo/chatbot, conservazione delle prove nei limiti di legge, segnalazione alle autorità competenti (Polizia Postale / commissariatodips.it). ⚠️ DA VERIFICARE la procedura |
 
 ## 7. Comportamento della mascotte (anti-dipendenza)
@@ -151,3 +154,4 @@ Fallback: se il paese non è configurato, si mostra "Chiedi aiuto a un adulto di
 | Versione | Data | Modifica |
 |---|---|---|
 | 0.1 | 2026-10-04 | Prima bozza |
+| 0.2 | 2026-11-29 | Regole fisse prima del modello (§4 punto 0); categoria "malessere" e pericolo immediato; email neutra e campanella per gli avvisi importanti e urgenti (§6); modelli di chat sostituiti (vedi `subprocessors.md`) |

@@ -42,6 +42,10 @@ Wondimo è uno spazio di apprendimento per bambini dalla scuola dell'infanzia al
 
 **Quando emerge qualcosa di delicato** (bullismo, abusi, autolesionismo, pericolo), l'assistente risponde con gentilezza e invita il bambino a parlare con un adulto di fiducia. Indica una linea d'ascolto gratuita per bambini (in Italia **Telefono Azzurro 19696**), non approfondisce l'argomento e **avvisa subito il genitore**.
 
+**Regole fisse prima dell'IA.** Le frasi con cui un bambino può dire che sta male o che qualcuno gli fa del male sono riconosciute da regole scritte da persone, che scattano prima di qualsiasi modello e funzionano anche se l'IA non risponde. Gli avvisi restano un aiuto, non una garanzia.
+
+**I giochi non usano l'IA.** Domande, disegni, mosaici e melodie sono scritti da noi o generati da regole semplici. I disegni non lasciano il dispositivo.
+
 **Può sbagliare.** L'IA non è perfetta. Testiamo l'assistente prima di ogni rilascio, anche con test avversariali ("red team"), e gli insegniamo a dire "controlliamo con un adulto". I genitori possono segnalare qualunque risposta.
 
 ---
@@ -60,7 +64,7 @@ Wondimo è uno spazio di apprendimento per bambini dalla scuola dell'infanzia al
 
 Il nostro personale **non** legge di routine le conversazioni dei bambini. Guardiamo una conversazione specifica solo quando un genitore la segnala e ce lo chiede. [⚠️ DA VERIFICARE]
 
-Dettagli completi: [Informativa per i genitori](privacy-policy.it.md) · [Informativa per i bambini](children-notice.it.md)
+Dettagli completi: [Condizioni d'uso](terms.it.md) · [Informativa per i genitori](privacy-policy.it.md) · [Informativa per i bambini](children-notice.it.md)
 
 ---
 
@@ -72,7 +76,7 @@ Dettagli completi: [Informativa per i genitori](privacy-policy.it.md) · [Inform
 | Supabase Inc. (USA) | Database e accesso | UE (Francoforte, AWS) | Clausole Contrattuali Standard [⚠️ DA VERIFICARE] |
 | OpenRouter Inc. (USA) | Instradamento delle richieste IA | [⚠️ DA VERIFICARE: endpoint UE] | Clausole Contrattuali Standard |
 | Mistral AI SAS (Francia) | Modelli IA, trascrizione vocale, moderazione | UE | Non necessaria (UE) |
-| [Fornitore email] | Email di accesso e avvisi | [⚠️] | [⚠️] |
+| Brevo (Sendinblue SAS, Francia) | Email di accesso e avvisi (senza dettagli) | UE | Non necessaria (UE) [⚠️ DA VERIFICARE] |
 
 Tutti i fornitori sono vincolati da accordi sul trattamento dei dati (art. 28 GDPR). I fornitori di IA sono configurati in **zero data retention**. Aggiorneremo questo elenco prima di aggiungere qualsiasi nuovo fornitore.
 

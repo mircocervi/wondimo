@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isLocale } from "@/config/app";
+import { consentItems, consentVersion, isLocale } from "@/config/app";
 import { countryOptions } from "@/config/countries";
 import { avatarById } from "@/config/characters";
 import { getDictionary } from "@/i18n";
@@ -20,7 +20,9 @@ export default async function Onboarding({ params, searchParams }: PageProps<"/[
   const { data: pinRow } = await supabaseAdmin().from("parents").select("pin_hash").eq("id", user.id).single();
   const { data: children } = await supabase.from("children").select("id, nickname, avatar").order("created_at");
 
-  const current = !parent.consent_at
+  // Chi ha accettato una versione vecchia dei testi ripassa dalle conferme.
+  const reconsent = !!parent.consent_at && parent.consent_version !== consentVersion;
+  const current = !parent.consent_at || reconsent
     ? "consent"
     : !pinRow?.pin_hash
       ? "pin"
@@ -46,26 +48,28 @@ export default async function Onboarding({ params, searchParams }: PageProps<"/[
       {current === "consent" && (
         <section className="card flex flex-col gap-5 p-7">
           <h1 className="font-display text-3xl font-extrabold">{t.onboarding.consentTitle}</h1>
+          {reconsent && <p className="rounded-2xl bg-sun/30 p-4 font-bold">🔄 {t.onboarding.consentUpdated}</p>}
           <p className="text-ink-soft">{t.onboarding.consentText}</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href={`/${lang}/trust/terms`} target="_blank" className="text-brand underline">{t.onboarding.readTerms} ↗</Link>
+            <Link href={`/${lang}/trust/privacy-policy`} target="_blank" className="text-brand underline">{t.onboarding.readPrivacy} ↗</Link>
+          </div>
           <form action={acceptConsent.bind(null, lang)} className="flex flex-col gap-4">
             <label className="flex flex-col gap-2 font-bold">
               {t.onboarding.country}
-              <select name="country" className="field" required defaultValue={lang === "it" ? "IT" : ""}>
+              <select name="country" className="field" required defaultValue={parent.country ?? (lang === "it" ? "IT" : "")}>
                 <option value="" disabled>—</option>
                 {countryOptions(lang).map((c) => (
                   <option key={c.code} value={c.code}>{c.name}</option>
                 ))}
               </select>
             </label>
-            {(["adult", "privacy", "childConsent", "aiConsent"] as const).map((k) => (
+            {consentItems.map((k) => (
               <label key={k} className="flex items-start gap-3 rounded-2xl bg-cream p-4">
                 <input type="checkbox" name={k} required className="mt-1 h-6 w-6 shrink-0 accent-brand" />
                 <span>{t.onboarding[k]}</span>
               </label>
             ))}
-            <Link href={`/${lang}/trust/privacy-policy`} target="_blank" className="text-brand underline">
-              {t.onboarding.readPrivacy} ↗
-            </Link>
             {error === "consent" && <p className="text-danger">{t.common.error}</p>}
             <button className="btn btn-primary">{t.common.continue}</button>
           </form>

@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { consentVersion, isLocale } from "@/config/app";
+import { consentItems, consentVersion, isLocale } from "@/config/app";
 import { isLaunchCountry } from "@/config/countries";
 import { avatars } from "@/config/characters";
 import { grades } from "@/config/grades";
@@ -18,21 +18,24 @@ async function session(lang: string) {
 export async function acceptConsent(lang: string, form: FormData) {
   const { user } = await session(lang);
   const country = String(form.get("country") ?? "");
-  // aiConsent: consenso del genitore all'uso di sistemi di IA da parte dei minori di 14 anni (L. 132/2025, art. 4 c. 4).
-  const ok = form.get("adult") === "on" && form.get("privacy") === "on" && form.get("childConsent") === "on" && form.get("aiConsent") === "on";
+  // Ogni conferma è una casella separata e obbligatoria: tra queste il consenso all'uso dell'IA da parte dei
+  // minori di 14 anni (L. 132/2025, art. 4 c. 4) e il consenso esplicito per i dati delicati (art. 9 GDPR).
+  const ok = consentItems.every((k) => form.get(k) === "on");
   if (!ok || !isLaunchCountry(country)) redirect(`/${lang}/onboarding?error=consent`);
   const now = new Date().toISOString();
+  const locale = isLocale(lang) ? lang : "en";
   // Scrittura con service role: consenso e PIN non sono modificabili dal client.
-  const { error } = await supabaseAdmin()
-    .from("parents")
-    .update({
-      consent_at: now,
-      consent_version: consentVersion,
-      adult_confirmed_at: now,
-      country,
-      locale: isLocale(lang) ? lang : "en",
-    })
-    .eq("id", user.id);
+  const admin = supabaseAdmin();
+  // Prima la prova del consenso (che cosa, quale versione, quando), poi lo stato del genitore.
+  const { error: logError } = await admin
+    .from("consent_records")
+    .insert({ parent_id: user.id, version: consentVersion, items: [...consentItems], locale, country });
+  const { error } = logError
+    ? { error: logError }
+    : await admin
+        .from("parents")
+        .update({ consent_at: now, consent_version: consentVersion, adult_confirmed_at: now, country, locale })
+        .eq("id", user.id);
   if (error) {
     console.error("acceptConsent", error.message);
     redirect(`/${lang}/onboarding?error=server`);

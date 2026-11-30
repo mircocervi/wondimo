@@ -40,12 +40,12 @@ export default async function KidFriends({ params }: PageProps<"/[lang]/play/[ch
           return (
             <Link
               key={c.id}
-              href={`/${lang}/play/${childId}/games/${c.game_id}?challenge=${c.id}`}
+              href={`/${lang}/play/${childId}/games/${game?.id ?? c.game_id}?challenge=${c.id}`}
               className="animate-pop card flex items-center justify-between gap-4 bg-sun! p-5"
             >
               <span className="flex items-center gap-3 font-display text-xl font-bold">
                 <span className="text-4xl">🏁</span>
-                {fmt(f.challengedYou, { name: nameOf(c.friendship_id), game: game?.title[lang] ?? "" })}
+                {fmt(f.challengedYou, { name: nameOf(c.friendship_id), game: game?.skill.title[lang] ?? "" })}
               </span>
               <span className="btn btn-coral !min-h-12">{f.play}</span>
             </Link>
@@ -81,7 +81,7 @@ export default async function KidFriends({ params }: PageProps<"/[lang]/play/[ch
           <section className="flex flex-col gap-3">
             <h2 className="font-display text-2xl font-bold">🏁 {t.parent.friends.challenges}</h2>
             {waiting.map((c) => (
-              <p key={c.id} className="card p-4">⏳ {gameById(c.game_id)?.title[lang]} · {fmt(f.waiting, { name: nameOf(c.friendship_id) })}</p>
+              <p key={c.id} className="card p-4">⏳ {gameById(c.game_id)?.skill.title[lang]} · {fmt(f.waiting, { name: nameOf(c.friendship_id) })}</p>
             ))}
             {results.map((c) => {
               const mine = c.from_child === childId ? c.from_correct! : c.to_correct!;
@@ -90,7 +90,7 @@ export default async function KidFriends({ params }: PageProps<"/[lang]/play/[ch
               const verdict = mine > theirs ? f.won : mine < theirs ? fmt(f.lost, { name }) : f.tie;
               return (
                 <p key={c.id} className="card flex flex-wrap items-center justify-between gap-2 p-4">
-                  <span>{gameById(c.game_id)?.title[lang]}: <b>{f.you} ⭐{mine}</b> {f.vs} <b>{name} ⭐{theirs}</b></span>
+                  <span>{gameById(c.game_id)?.skill.title[lang]}: <b>{f.you} ⭐{mine}</b> {f.vs} <b>{name} ⭐{theirs}</b></span>
                   <span className="font-bold">{verdict}</span>
                 </p>
               );

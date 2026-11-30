@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/config/app";
 import { avatarById } from "@/config/characters";
 import { getDictionary } from "@/i18n";
+import { fmt } from "@/i18n/format";
 import { daysAgo, parentArea } from "@/lib/parent-area";
 import { PinPad } from "./pin-pad";
 import { FriendsPanel } from "./friends-panel";
@@ -20,10 +21,11 @@ export default async function ParentHome({ params, searchParams }: PageProps<"/[
   }
 
   const since = daysAgo(7);
-  const [{ data: alerts }, { data: results }, { data: questions }] = await Promise.all([
+  const [{ data: alerts }, { data: results }, { data: questions }, { data: consent }] = await Promise.all([
     supabase.from("safety_alerts").select("id, child_id, category, severity, seen_at, created_at").order("created_at", { ascending: false }).limit(20),
     supabase.from("activity_results").select("child_id, correct, total, duration_seconds").gte("created_at", since),
     supabase.from("chat_messages").select("child_id").eq("role", "child").gte("created_at", since),
+    supabase.from("consent_records").select("version, items, created_at").order("created_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
 
   const stats = (childId: string) => {
@@ -69,6 +71,7 @@ export default async function ParentHome({ params, searchParams }: PageProps<"/[
                   </span>
                   <span className="text-sm text-ink-soft">{new Date(a.created_at).toLocaleString(lang)}</span>
                   {a.severity === "urgent" && <span className="text-sm">{t.parent.urgentHint}</span>}
+                  {a.severity === "warning" && <span className="text-sm">{t.parent.warningHint}</span>}
                 </div>
                 <div className="flex gap-2">
                   <Link href={`/${lang}/parent/${a.child_id}#chat`} className="btn btn-ghost !min-h-11 !text-base">{t.parent.transcripts}</Link>
@@ -141,6 +144,25 @@ export default async function ParentHome({ params, searchParams }: PageProps<"/[
           </fieldset>
           <button className="btn btn-primary w-fit">{t.common.save}</button>
         </form>
+      </section>
+
+      <section className="card flex flex-col gap-3 p-6">
+        <h2 className="font-display text-2xl font-bold">✅ {t.parent.consents}</h2>
+        {consent && (
+          <p className="font-bold">
+            {fmt(t.parent.consentGiven, { date: new Date(consent.created_at).toLocaleDateString(lang), version: consent.version })} · {fmt(t.parent.consentItems, { n: String(consent.items.length) })}
+          </p>
+        )}
+        <ul className="flex flex-col gap-1.5 text-sm text-ink-soft">
+          {(consent?.items ?? []).map((k) => (
+            <li key={k} className="flex gap-2"><span className="text-mint-dark">✔</span>{(t.onboarding as Record<string, string>)[k] ?? k}</li>
+          ))}
+        </ul>
+        <p className="text-sm">{t.parent.consentWithdraw}</p>
+        <span className="flex flex-wrap gap-x-5 gap-y-1">
+          <Link href={`/${lang}/trust/terms`} className="text-brand underline">{t.trustPage.docs.terms}</Link>
+          <Link href={`/${lang}/trust/privacy-policy`} className="text-brand underline">{t.trustPage.docs["privacy-policy"]}</Link>
+        </span>
       </section>
 
       <section className="card flex flex-col gap-4 p-6">

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Un amico AI sicuro per imparare",
-    "description": "Giochi educativi e un amico AI sicuro che risponde alle domande dei bambini, con i genitori sempre al comando. Privacy by design."
+    "title": "Giochi per imparare, classe per classe",
+    "description": "L'app di giochi che segue il programma di scuola: matematica, italiano, inglese, scienze, storia e geografia, arte e logica, dai 3 ai 13 anni. Sette personaggi, giochi veri, genitori al comando. Senza pubblicità."
   },
   "common": {
     "continue": "Continua",
@@ -17,58 +17,78 @@
     "language": "Lingua"
   },
   "landing": {
-    "badge": "3–13 anni · Privacy by design",
-    "title": "L'amico curioso a cui i tuoi figli possono chiedere tutto.",
-    "subtitle": "Giochi educativi dalla scuola dell'infanzia alla quinta elementare e un amico AI sicuro che risponde alle domande e aiuta nei compiti — nel modo giusto, per la loro età. Tu vedi tutto.",
-    "cta": "Inizia gratis",
+    "badge": "3–13 anni · segue il programma di scuola",
+    "title": "La scuola diventa un gioco.",
+    "subtitle": "Un'app piena di giochi veri — palloncini, memory, mercato, orologio, mosaici, melodie — scelti per la classe di tuo figlio, materia per materia. Con sette amici che lo accompagnano.",
+    "cta": "Entra e gioca",
+    "ctaSecondary": "Guarda i giochi",
+    "beta": "Beta privata su invito · gratis · senza pubblicità",
     "login": "Accedi",
-    "featuresTitle": "Perché piace alle famiglie",
-    "features": [
+    "stats": {
+      "games": "giochi",
+      "subjects": "materie",
+      "grades": "classi",
+      "ads": "pubblicità"
+    },
+    "classTitle": "In che classe è?",
+    "classText": "Scegli la classe e guarda che cosa trova: gli argomenti sono quelli che si fanno a scuola quell'anno, nell'ordine in cui si fanno.",
+    "classGames": "{n} giochi",
+    "classTopics": "{n} argomenti",
+    "classMore": "e altri {n}",
+    "friendsTitle": "Sette amici, uno per materia",
+    "friendsText": "Ogni mondo ha il suo personaggio: presenta i giochi, incoraggia, festeggia. Quando non riesce, la colpa non è mai del bambino.",
+    "friends": {
+      "math": "Bo accende i numeri: addizioni, tabelline, euro, orologio, frazioni.",
+      "italian": "Pip apre il libro delle parole: sillabe, doppie, verbi, analisi.",
+      "english": "Daisy parla solo inglese: si impara ascoltando e toccando.",
+      "science": "Zuri fa esperimenti: animali, piante, acqua, corpo umano.",
+      "world": "Luna viaggia nel tempo e nello spazio: storia e geografia.",
+      "art": "Iris cambia colore: disegno, mosaici, musica, storie da inventare.",
+      "logic": "Otto ha otto braccia e mille enigmi: memoria, sequenze, coding."
+    },
+    "gamesTitle": "Giochi veri, non schede",
+    "gamesText": "Lo stesso argomento si gioca in modi diversi, così ripassare non annoia. Niente voti: ogni prova riuscita è una stella.",
+    "parentsTitle": "Tu decidi, tu vedi tutto",
+    "parents": [
       {
-        "icon": "💬",
-        "title": "Un amico, non un motore di ricerca",
-        "text": "Tuo figlio sceglie la sua mascotte e chiede quello che vuole. Le risposte sono adatte alla sua età e lo aiutano a ragionare, non a copiare."
+        "icon": "🎒",
+        "title": "Scegli la classe",
+        "text": "Un soprannome, la classe e un avatar. I giochi si adattano; il livello resta un suggerimento, lo decidi tu."
       },
       {
-        "icon": "🎮",
-        "title": "Giochi che crescono con loro",
-        "text": "Contare, lettere, matematica, scienze e inglese, dall'infanzia alla quinta elementare."
+        "icon": "⏱️",
+        "title": "Tempo e ora di riposo",
+        "text": "Limite giornaliero e fascia in cui l'app si ferma. Niente notifiche, niente serie da non perdere."
       },
       {
-        "icon": "👀",
-        "title": "I genitori vedono tutto",
-        "text": "Ogni domanda, ogni risposta, i progressi e il tempo. Avvisi immediati se qualcosa ci preoccupa."
+        "icon": "🔔",
+        "title": "Avvisi se non sta bene",
+        "text": "Se scrive che è triste, ha paura, lo prendono in giro o gli fa male qualcosa, ricevi un avviso. Regole fisse, prima di qualsiasi AI."
       },
       {
-        "icon": "🛡️",
-        "title": "Sicuro e riservato per progetto",
-        "text": "Niente pubblicità, niente tracciamento, nessun account per i bambini. AI ospitata in UE che non conserva le parole di tuo figlio e non impara da esse."
+        "icon": "🤝",
+        "title": "Amici solo approvati",
+        "text": "Due bambini giocano insieme solo se entrambi i genitori lo vogliono. Nessuno sconosciuto, mai."
       }
     ],
-    "howTitle": "Pronto in 2 minuti",
-    "how": [
-      {
-        "title": "Crea il tuo spazio genitore",
-        "text": "Basta la tua email. Nessuna password da ricordare."
-      },
-      {
-        "title": "Aggiungi i tuoi figli",
-        "text": "Un soprannome, la classe e un avatar simpatico. Nient'altro."
-      },
-      {
-        "title": "Consegna il dispositivo",
-        "text": "Aggiungila alla schermata Home di iPad o telefono: si apre come un'app."
-      }
+    "aiTitle": "L'amico AI è facoltativo, e lo accendi tu",
+    "aiText": "Una chat per le domande dei bambini, con regole diverse per ogni età. Aiuta a ragionare invece di dare la soluzione. Tu leggi ogni conversazione e puoi spegnerla con un tocco. I temi delicati non arrivano mai all'AI: ricevono una risposta scritta da persone, e tu un avviso.",
+    "installTitle": "Si installa come un'app",
+    "install": [
+      "Apri wondimo.com dal telefono o dal tablet",
+      "Tocca Condividi e poi “Aggiungi alla schermata Home”",
+      "Da lì si apre a tutto schermo, come un'app"
     ],
-    "safetyTitle": "Pensato per i bambini, con regole che non si piegano",
+    "safetyTitle": "Pensata per i bambini, con regole che non si piegano",
     "safety": [
-      "Due controlli di sicurezza su ogni domanda e su ogni risposta",
-      "I temi delicati non vengono mai approfonditi: il bambino viene invitato a parlarne con te e tu ricevi un avviso",
-      "Dati personali come indirizzi o numeri di telefono vengono rimossi prima di arrivare all'AI o di essere salvati",
-      "Le chat si cancellano da sole dopo 90 giorni, o quando vuoi tu"
+      "Niente pubblicità, niente tracciamento, nessun acquisto proposto ai bambini",
+      "Nessun account per i bambini: solo un soprannome, la classe e un avatar",
+      "I disegni restano sul dispositivo; le chat si cancellano da sole dopo 90 giorni",
+      "Nove conferme del genitore all'iscrizione, registrate una per una"
     ],
     "trustCta": "Scopri come proteggiamo la tua famiglia",
-    "footer": "Fatto con cura in Italia, per i bambini di tutto il mondo."
+    "terms": "Condizioni d'uso",
+    "footer": "Fatto con cura in Italia."
   },
   "login": {
     "title": "Accesso genitore",
@@ -85,8 +105,8 @@
   },
   "onboarding": {
     "consentTitle": "Prima di iniziare",
-    "consentText": "Quest'app è usata da bambini, quindi chiediamo a chi ne è responsabile di approvare come funziona.",
-    "adult": "Sono maggiorenne e sono genitore o tutore dei bambini che aggiungerò.",
+    "consentText": "Quest'app è usata da bambini: chiediamo a chi ne è responsabile di leggere e confermare, una per una, come funziona. Sono conferme e consensi, non rinunce ai tuoi diritti.",
+    "adult": "Ho almeno 18 anni e sono il genitore, o chi esercita la responsabilità genitoriale, dei bambini per cui creo i profili.",
     "privacy": "Ho letto l'informativa privacy e le informazioni sull'uso dell'intelligenza artificiale.",
     "childConsent": "Presto il consenso, per conto dei miei figli, al trattamento dei loro dati come descritto (soprannome, classe, risultati dei giochi, messaggi della chat conservati per 90 giorni e visibili a me).",
     "aiConsent": "Autorizzo i miei figli, minori di 14 anni, a usare l'amico AI (un sistema di intelligenza artificiale), sapendo che posso leggere ogni conversazione e spegnere la chat in qualsiasi momento.",
@@ -105,7 +125,14 @@
     "addAnother": "Aggiungi un altro figlio",
     "doneTitle": "Tutto pronto! 🎉",
     "doneText": "Aggiungi l'app alla schermata Home del dispositivo che usa tuo figlio, poi consegnaglielo.",
-    "startPlaying": "Vai all'area bambini"
+    "startPlaying": "Vai all'area bambini",
+    "consentUpdated": "Abbiamo aggiornato le condizioni d'uso e l'informativa: ti chiediamo di confermarle di nuovo.",
+    "terms": "Ho letto e accetto le Condizioni d'uso.",
+    "sensitive": "Acconsento in modo esplicito: se mio figlio scrive spontaneamente cose che riguardano la salute, la famiglia o altri temi delicati, Wondimo le tratta solo per rispondergli in modo sicuro e per avvisarmi.",
+    "aiLimits": "So che le risposte dell'amico AI sono generate da un programma: possono essere sbagliate o incomplete e non sostituiscono insegnanti, medici o psicologi. Wondimo non è un servizio di emergenza: in caso di pericolo chiamo il 112.",
+    "supervision": "Scelgo io la classe di ogni profilo, posso leggere tutte le conversazioni e mi impegno a seguire i miei figli mentre usano l'app. Wondimo non sostituisce la presenza di un adulto.",
+    "alerts": "So che gli avvisi sono automatici: possono non rilevare tutto o dare falsi allarmi. Tengo aggiornata la mia email e custodisco il PIN dell'area genitori senza dirlo ai bambini.",
+    "readTerms": "Leggi le Condizioni d'uso"
   },
   "install": {
     "title": "Aggiungi alla schermata Home",
@@ -147,6 +174,15 @@
     "timeUp": "Il tempo di oggi è finito! A domani 🌙",
     "quietHours": "Adesso è ora di riposare. A dopo! 🌙",
     "changeBuddy": "Cambia amico",
+    "worlds": "I mondi",
+    "today": "Oggi per te",
+    "topics": "{n} argomenti",
+    "gamesCount": "{n} giochi",
+    "program": "Programma di {grade}",
+    "played": "Giocato",
+    "comingSoon": "In arrivo",
+    "aiLocalBadge": "Risponde su questo dispositivo",
+    "aiUnavailable": "L'amico AI qui non è disponibile. Chiedi a mamma o papà!",
     "friends": {
       "title": "Amici",
       "none": "Non hai ancora amici qui. Chiedi a mamma o papà! 💛",
@@ -179,11 +215,123 @@
     "backHome": "Home",
     "subjects": {
       "math": "Matematica",
-      "reading": "Lettere e parole",
-      "science": "Scienze",
+      "italian": "Italiano",
       "english": "Inglese",
-      "logic": "Logica e memoria"
-    }
+      "science": "Scienze",
+      "world": "Storia e geografia",
+      "art": "Arte e creatività",
+      "logic": "Logica e memoria",
+      "reading": "Lettere e parole"
+    },
+    "play": "Gioca",
+    "ok": "Fatto",
+    "go": "Vai",
+    "undo": "Togli",
+    "tooMuch": "È troppo: togli qualcosa.",
+    "tooLittle": "Non basta ancora: aggiungi.",
+    "total": "Nel cestino",
+    "tapToHear": "Tocca per ascoltare",
+    "otherGames": "Altri giochi",
+    "ready": "Pronti?",
+    "challenge": "Sfida con un amico",
+    "mechanics": {
+      "quiz": {
+        "name": "Quiz",
+        "how": "Tocca la risposta giusta."
+      },
+      "balloons": {
+        "name": "Palloncini",
+        "how": "Scoppia il palloncino giusto!"
+      },
+      "whack": {
+        "name": "Acchiappa!",
+        "how": "Acchiappa il criceto con la risposta giusta!"
+      },
+      "frog": {
+        "name": "Il salto della rana",
+        "how": "Fai saltare la rana sulla ninfea giusta."
+      },
+      "memory": {
+        "name": "Memory",
+        "how": "Gira le carte e trova le coppie."
+      },
+      "match": {
+        "name": "Collega",
+        "how": "Tocca una cosa a sinistra e poi la sua compagna a destra."
+      },
+      "builder": {
+        "name": "Costruisci",
+        "how": "Tocca i pezzi nell'ordine giusto."
+      },
+      "baskets": {
+        "name": "Cestini",
+        "how": "Metti ogni cosa nel cestino giusto."
+      },
+      "rocket": {
+        "name": "Il razzo",
+        "how": "Scrivi il risultato e fai salire il razzo!"
+      },
+      "clock": {
+        "name": "L'orologio",
+        "how": "Leggi l'orologio oppure sposta le lancette."
+      },
+      "shop": {
+        "name": "Al mercato",
+        "how": "Scegli monete e banconote per pagare il prezzo esatto."
+      },
+      "abacus": {
+        "name": "L'abaco",
+        "how": "Usa più e meno per comporre il numero."
+      },
+      "pizza": {
+        "name": "La pizza",
+        "how": "Tocca le fette per colorare la frazione."
+      },
+      "numberline": {
+        "name": "La linea dei numeri",
+        "how": "Tocca il posto giusto sulla linea."
+      },
+      "path": {
+        "name": "Il percorso",
+        "how": "Prepara le frecce e poi premi Vai."
+      },
+      "canvas": {
+        "name": "Disegna",
+        "how": "Disegna quello che vuoi con colori, pennelli e timbri."
+      },
+      "mosaic": {
+        "name": "Mosaico",
+        "how": "Colora le tessere per copiare il disegno."
+      },
+      "mixer": {
+        "name": "Mescola i colori",
+        "how": "Scegli i colori da mescolare per ottenere quello richiesto."
+      },
+      "melody": {
+        "name": "La melodia",
+        "how": "Ascolta le note e ripetile nello stesso ordine."
+      },
+      "dots": {
+        "name": "Unisci i puntini",
+        "how": "Tocca i puntini in ordine e scopri il disegno."
+      },
+      "maker": {
+        "name": "Crea il personaggio",
+        "how": "Scegli corpo, occhi, bocca e accessori."
+      },
+      "story": {
+        "name": "I dadi delle storie",
+        "how": "Lancia i dadi e inventa una storia con quello che esce."
+      }
+    },
+    "finished": "Ho finito!",
+    "clear": "Cancella tutto",
+    "roll": "Lancia i dadi",
+    "listenAgain": "Riascolta",
+    "yourTurn": "Tocca a te!",
+    "listenFirst": "Ascolta…",
+    "creative": "Qui non ci sono risposte sbagliate: crea come vuoi!",
+    "savePicture": "Salva il disegno"
   },
   "parent": {
     "title": "Area genitori",
@@ -210,7 +358,8 @@
       "hate": "Linguaggio offensivo",
       "personal_info": "Ha condiviso dati personali",
       "other": "Contenuto non adatto",
-      "friend_report": "Amicizia messa in pausa da un bambino"
+      "friend_report": "Amicizia messa in pausa da un bambino",
+      "distress": "Ha detto di non stare bene (tristezza, paura, dolore)"
     },
     "urgentHint": "Parlane presto con tuo figlio. Al suo messaggio è stata data una risposta sicura, già scritta, che lo invita a parlarne con te.",
     "markSeen": "Segna come visto",
@@ -257,7 +406,17 @@
       "messages": "Messaggi tra amici",
       "notDelivered": "non consegnato",
       "challenges": "Sfide"
-    }
+    },
+    "warningHint": "Chiedigli con calma com'è andata la giornata. Alla sua frase è stata data una risposta già scritta, che lo invita a parlarne con te.",
+    "alertSource": {
+      "rules": "riconosciuto dalle regole di sicurezza",
+      "model": "riconosciuto dal controllo automatico"
+    },
+    "newAlerts": "{n} avvisi da leggere",
+    "consents": "I tuoi consensi",
+    "consentGiven": "Confermati il {date} · versione {version}",
+    "consentItems": "{n} conferme registrate",
+    "consentWithdraw": "Puoi revocare i consensi in qualsiasi momento: spegnendo la chat dal profilo di un figlio, oppure eliminando un profilo o l'account qui sotto."
   },
   "trustPage": {
     "title": "Fiducia e sicurezza",
@@ -265,7 +424,8 @@
     "docs": {
       "trust-center": "Come proteggiamo la tua famiglia",
       "privacy-policy": "Informativa privacy",
-      "children-notice": "Per i bambini"
+      "children-notice": "Per i bambini",
+      "terms": "Condizioni d'uso"
     }
   }
 }

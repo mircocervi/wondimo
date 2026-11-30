@@ -24,6 +24,11 @@
 | Richieste di esercizio dei diritti | Supabase/email | 2 anni dalla chiusura ⚠️ | Manuale/job | |
 | Registro delle violazioni e degli incidenti | Documento interno | 5 anni ⚠️ | Manuale | |
 
+**Aggiornamento del 29/11/2026.**
+- **Registro dei consensi** (`consent_records`: versione dei testi, elenco delle nove conferme, lingua, Paese, data e ora): oggi viene cancellato insieme all'account (cancellazione a cascata). ⚠️ DA DECIDERE con il DPO: l'informativa parla di "durata dell'account + 5 anni" come prova del consenso; se si conferma, la riga va conservata separata dall'account in forma minimizzata.
+- **Avvisi di sicurezza**: restano a 90 giorni; in più si registra quando è partita l'email al genitore e se l'avviso viene dalle regole fisse o dal classificatore. L'email di avviso non contiene dettagli.
+- **Disegni, mosaici, personaggi, melodie e storie** dei giochi di arte: non vengono né inviati né salvati; restano sul dispositivo (il disegno si può scaricare come immagine sul dispositivo stesso). Dei giochi si salva solo l'esito (gioco, stelle, durata), come per gli altri.
+
 ## 2. Procedure di cancellazione
 
 ### 2.1 Cancellazione di una conversazione (dal genitore)

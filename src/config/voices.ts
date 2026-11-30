@@ -9,6 +9,9 @@ export const voiceIds = {
   zuri: "Puck", // il draghetto allegro
   bo: "Achird", // il robottino amichevole
   luna: "Leda", // la gattina esploratrice
+  daisy: "Aoede", // la cucciola che parla inglese
+  otto: "Orus", // il polpo degli enigmi
+  iris: "Kore", // la camaleonte dell'arte
 } as const;
 
 export type VoiceId = keyof typeof voiceIds;

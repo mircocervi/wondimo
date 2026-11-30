@@ -65,7 +65,7 @@
 8. 🟠 **Art. 50(2) AI Act**: marcatura machine-readable dell'output testuale, da implementare prima del lancio (nessuna proroga per i sistemi nuovi).
 9. 🟡 **Titolare persona fisica**: responsabilità personale illimitata, reperibilità 72h, DPO (non può nominarsi da solo), rappresentanti UK/CH. → Valutare una società prima del go-live; aggiornare tutti i documenti.
 10. 🟡 **TTS `speechSynthesis`**: in Chrome alcune voci sono di rete (testo inviato a Google). → Solo voci con `localService === true`.
-11. 🟡 **Fornitore email** per i magic link: da scegliere (preferibilmente UE).
+11. 🟡 **Fornitore email**: Brevo (Francia), usato per i codici di accesso e dal 29/11/2026 per le email di avviso. Da verificare DPA e conservazione dei log.
 12. 🟡 **Fascia 12-13 anni**: il brief dice "fino a ~13", il prodotto "fino alla 5ª primaria". Decidere: incide su safety policy, privacy del bambino verso il genitore e (USA) COPPA.
 
 ## 5. Checklist go-live (tutto deve essere ✅ prima che un bambino reale usi il servizio)
@@ -106,8 +106,8 @@
 - [ ] RoPA completo, compresi i dati del titolare (eventuale società)
 - [ ] Informative per genitori e bambini pubblicate (IT + EN + lingue di lancio), testate per comprensibilità
 - [ ] Trust Center pubblicato: **ogni affermazione verificata come vera**
-- [ ] Flusso di consenso: consenso del genitore + consenso separato all'assistente IA (L. 132/2025) + consenso esplicito art. 9; registro dei consensi
-- [ ] Termini di servizio (separati da questa cartella, ⚠️ DA REDIGERE): genitore maggiorenne, responsabilità genitoriale, genitori separati, limitazioni
+- [ ] Flusso di consenso: consenso del genitore + consenso separato all'assistente IA (L. 132/2025) + consenso esplicito art. 9; registro dei consensi — **costruito il 29/11/2026** (nove conferme separate, tabella `consent_records`, nuova conferma a ogni cambio di versione): resta la revisione dei testi da parte del DPO
+- [ ] Termini di servizio: **bozza del 29/11/2026** in `public/terms.{it,en}.md` (genitore maggiorenne, responsabilità genitoriale, che cosa chiediamo, limiti dell'IA, avvisi, di che cosa rispondiamo noi). Nessuna "manleva": verso un consumatore sarebbe nulla (vedi `docs/research/apple-ai-e-vincoli.md` §6). ⚠️ Revisione di un avvocato obbligatoria prima della pubblicazione
 - [ ] Rappresentante UK / CH: deciso e nominato, se dovuto
 - [ ] DPO: valutata l'obbligatorietà ed eventualmente nominato (non il titolare stesso)
 - [ ] Registro della formazione sull'alfabetizzazione IA (art. 4)

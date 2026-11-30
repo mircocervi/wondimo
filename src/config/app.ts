@@ -12,7 +12,11 @@ export const defaultLocale: Locale = isLocale(envDefault) ? envDefault : "en";
 
 export const appName = process.env.NEXT_PUBLIC_APP_NAME ?? "Wondimo";
 
-// Versione dell'informativa privacy: cambiarla obbliga il genitore a riaccettarla.
-export const consentVersion = "2026-10-04";
+// Versione di informativa privacy e condizioni d'uso: cambiarla obbliga il genitore a riaccettarle
+// (il controllo è in requireFamily e nell'API della chat; ogni accettazione finisce in consent_records).
+export const consentVersion = "2026-11-29";
+
+/** Le conferme che il genitore spunta una per una all'iscrizione. Tutte obbligatorie, nessuna preselezionata. */
+export const consentItems = ["adult", "terms", "privacy", "childConsent", "aiConsent", "sensitive", "aiLimits", "supervision", "alerts"] as const;
 
 export const chatRetentionDays = 90;

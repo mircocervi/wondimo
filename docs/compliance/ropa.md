@@ -139,5 +139,10 @@
 | Base giuridica | Art. 6(1)(c) |
 | Conservazione | 5 anni (⚠️ DA VERIFICARE) |
 
+### Aggiornamento del 29/11/2026
+- **T2 (consenso):** il consenso ora è raccolto con **nove conferme separate e obbligatorie**, nessuna preselezionata (maggiore età e responsabilità genitoriale, condizioni d'uso, informativa, dati dei figli, uso dell'IA sotto i 14 anni, consenso esplicito art. 9 per le confidenze su temi delicati, limiti dell'IA e niente servizio di emergenza, vigilanza, avvisi e PIN). Ogni accettazione è registrata in `consent_records` con versione, elenco delle conferme, lingua, Paese e data. Se la versione dei testi cambia, il genitore deve confermare di nuovo prima di rientrare (controllo in `src/lib/family.ts` e nell'API della chat).
+- **T3 (giochi):** catalogo per classe e per materia (matematica, italiano, inglese, scienze, storia e geografia, arte e creatività, logica). Dati invariati: solo l'esito delle partite. I contenuti creati dal bambino nei giochi di arte restano sul dispositivo.
+- **T6 (sicurezza):** aggiunta la categoria "malessere" (tristezza, paura, dolore, pericolo immediato), che può rivelare dati sulla salute: base giuridica il consenso esplicito del genitore (art. 9(2)(a)), raccolto con una casella dedicata. Nuovo destinatario dell'avviso: l'email del genitore tramite Brevo, senza contenuti. Rilevazione a due strati: regole fisse sul nostro server, poi classificatore.
+
 ## 2. Cookie e archiviazione locale
 Solo strumenti tecnici: cookie di sessione Supabase (auth), preferenza della lingua, stato del profilo attivo (localStorage). Nessun cookie analitico o di profilazione, quindi niente banner di consenso (art. 122 Codice privacy; Linee guida cookie del Garante 10/06/2021). ⚠️ DA VERIFICARE prima del go-live con un'analisi delle richieste di rete (nessun font o CDN di terze parti, es. Google Fonts da self-hostare).

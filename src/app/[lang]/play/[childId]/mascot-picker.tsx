@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { mascots } from "@/config/characters";
 import { fmt } from "@/i18n/format";
 import { speak } from "@/lib/speech";
+import { Buddy } from "@/components/buddy";
 import { chooseMascot } from "../actions";
 
 type Props = { lang: string; childId: string; title: string; intro: string; current?: string | null; onDone?: () => void };
@@ -30,7 +31,7 @@ export function MascotPicker({ lang, childId, title, intro, current, onDone }: P
             className={`flex h-36 w-36 flex-col items-center justify-center gap-1 rounded-[2rem] transition active:scale-95 sm:h-40 sm:w-40 ${selected === m.id ? "scale-105 ring-6 ring-brand" : ""}`}
             style={{ background: m.color }}
           >
-            <span className="text-7xl">{m.emoji}</span>
+            <Buddy id={m.id} size={96} mood={selected === m.id ? "happy" : "idle"} still={selected !== m.id} />
             <span className="font-display text-xl font-bold">{m.name}</span>
           </button>
         ))}
@@ -43,7 +44,7 @@ export function MascotPicker({ lang, childId, title, intro, current, onDone }: P
             disabled={pending}
             onClick={() => start(async () => { await chooseMascot(lang, childId, mascot.id); onDone?.(); })}
           >
-            {mascot.emoji} OK!
+            OK!
           </button>
         </div>
       )}
