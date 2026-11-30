@@ -26,8 +26,19 @@ export function LoginForm({ lang, t, errorText }: { lang: string; t: Dictionary[
         data: { locale: lang },
       },
     });
+    if (error?.message.includes("beta_invite_required")) {
+      // Non è tra gli invitati: entra in lista d'attesa e l'amministratore viene avvisato.
+      await fetch("/api/beta/request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, locale: lang }),
+      }).catch(() => null);
+      setBusy(false);
+      setError(t.inviteRequested);
+      return;
+    }
     setBusy(false);
-    if (error) setError(error.message.includes("beta_invite_required") ? t.inviteOnly : errorText);
+    if (error) setError(errorText);
     else setStep("code");
   }
 
@@ -60,7 +71,7 @@ export function LoginForm({ lang, t, errorText }: { lang: string; t: Dictionary[
             onChange={(e) => setEmail(e.target.value)}
           />
         </label>
-        {error && <p className="text-danger">{error}</p>}
+        {error && <p className={error === t.inviteRequested ? "rounded-2xl bg-brand-soft p-4 text-brand" : "text-danger"}>{error}</p>}
         <button className="btn btn-primary" disabled={busy}>{t.send}</button>
       </form>
     );

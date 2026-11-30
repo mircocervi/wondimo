@@ -101,7 +101,8 @@
     "invalid": "That code doesn't look right, or it expired.",
     "changeEmail": "Use a different email",
     "adultsOnly": "This area is for parents and legal guardians only.",
-    "inviteOnly": "Wondimo is in private beta: access is by invitation only for now. Ask us for an invite!"
+    "inviteOnly": "Wondimo is in private beta: access is by invitation only for now. Ask us for an invite!",
+    "inviteRequested": "Wondimo is in private beta and for now you can only join by invitation. We've put your email on the list: we'll write to you as soon as your access is active."
   },
   "onboarding": {
     "consentTitle": "Before we start",
@@ -338,8 +339,8 @@
     "enterPin": "Enter your PIN",
     "wrongPin": "Wrong PIN",
     "locked": "Too many attempts. Try again in a few minutes.",
-    "lock": "Lock",
-    "logout": "Sign out",
+    "lock": "Leave the parent area",
+    "logout": "Sign out of the account",
     "children": "Your children",
     "addChild": "Add a child",
     "overview": "Last 7 days",
@@ -416,7 +417,9 @@
     "consents": "Your consents",
     "consentGiven": "Confirmed on {date} · version {version}",
     "consentItems": "{n} confirmations on record",
-    "consentWithdraw": "You can withdraw your consents at any time: by switching the chat off in a child's profile, or by deleting a profile or the account below."
+    "consentWithdraw": "You can withdraw your consents at any time: by switching the chat off in a child's profile, or by deleting a profile or the account below.",
+    "admin": "Admin",
+    "logoutHint": "Signs your account out of this device: you and the children will need a new email code to get back in. To go back to the games, use «Leave the parent area» instead."
   },
   "trustPage": {
     "title": "Trust & Safety",

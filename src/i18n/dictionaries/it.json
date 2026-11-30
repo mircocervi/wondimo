@@ -101,7 +101,8 @@
     "invalid": "Il codice non è corretto o è scaduto.",
     "changeEmail": "Usa un'altra email",
     "adultsOnly": "Quest'area è riservata a genitori e tutori.",
-    "inviteOnly": "Wondimo è in beta privata: per ora si entra solo su invito. Chiedici un invito!"
+    "inviteOnly": "Wondimo è in beta privata: per ora si entra solo su invito. Chiedici un invito!",
+    "inviteRequested": "Wondimo è in beta privata e per ora si entra solo su invito. Abbiamo messo la tua email in lista: ti scriviamo appena il tuo accesso è attivo."
   },
   "onboarding": {
     "consentTitle": "Prima di iniziare",
@@ -338,8 +339,8 @@
     "enterPin": "Inserisci il PIN",
     "wrongPin": "PIN errato",
     "locked": "Troppi tentativi. Riprova tra qualche minuto.",
-    "lock": "Blocca",
-    "logout": "Esci",
+    "lock": "Esci dall'area genitori",
+    "logout": "Disconnetti l'account",
     "children": "I tuoi figli",
     "addChild": "Aggiungi un figlio",
     "overview": "Ultimi 7 giorni",
@@ -416,7 +417,9 @@
     "consents": "I tuoi consensi",
     "consentGiven": "Confermati il {date} · versione {version}",
     "consentItems": "{n} conferme registrate",
-    "consentWithdraw": "Puoi revocare i consensi in qualsiasi momento: spegnendo la chat dal profilo di un figlio, oppure eliminando un profilo o l'account qui sotto."
+    "consentWithdraw": "Puoi revocare i consensi in qualsiasi momento: spegnendo la chat dal profilo di un figlio, oppure eliminando un profilo o l'account qui sotto.",
+    "admin": "Amministrazione",
+    "logoutHint": "Disconnette il tuo account da questo dispositivo: per rientrare, a te e ai bambini, servirà di nuovo il codice via email. Per tornare ai giochi usa invece «Esci dall'area genitori»."
   },
   "trustPage": {
     "title": "Fiducia e sicurezza",

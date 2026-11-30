@@ -5,6 +5,7 @@ import { avatarById } from "@/config/characters";
 import { getDictionary } from "@/i18n";
 import { fmt } from "@/i18n/format";
 import { daysAgo, parentArea } from "@/lib/parent-area";
+import { isAdmin } from "@/lib/beta";
 import { PinPad } from "./pin-pad";
 import { FriendsPanel } from "./friends-panel";
 import { deleteAccount, lockParent, markAlertSeen, signOut, updateSettings } from "./actions";
@@ -14,7 +15,7 @@ export default async function ParentHome({ params, searchParams }: PageProps<"/[
   if (!isLocale(lang)) notFound();
   const { saved, friends } = (await searchParams) as { saved?: string; friends?: string };
   const t = await getDictionary(lang);
-  const { supabase, parent, children, unlocked } = await parentArea(lang);
+  const { supabase, parent, children, unlocked, user } = await parentArea(lang);
 
   if (!unlocked) {
     return <PinPad lang={lang} t={{ title: t.parent.title, enterPin: t.parent.enterPin, wrongPin: t.parent.wrongPin, locked: t.parent.locked, back: t.common.back }} />;
@@ -49,8 +50,8 @@ export default async function ParentHome({ params, searchParams }: PageProps<"/[
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-3xl font-extrabold">👨‍👩‍👧 {t.parent.title}</h1>
         <div className="flex gap-2">
-          <form action={lockParent.bind(null, lang)}><button className="btn btn-ghost !min-h-11 !text-base">🔒 {t.parent.lock}</button></form>
-          <form action={signOut.bind(null, lang)}><button className="btn btn-ghost !min-h-11 !text-base">{t.parent.logout}</button></form>
+          {isAdmin(user.email) && <Link href={`/${lang}/admin`} className="btn btn-coral !min-h-11 !text-base">🛠️ {t.parent.admin}</Link>}
+          <form action={lockParent.bind(null, lang)}><button className="btn btn-primary !min-h-11 !text-base">🔒 {t.parent.lock}</button></form>
         </div>
       </header>
 
@@ -172,6 +173,13 @@ export default async function ParentHome({ params, searchParams }: PageProps<"/[
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/api/parent/export" className="btn btn-ghost w-fit">⬇️ {t.parent.export}</a>
         <Link href={`/${lang}/trust`} className="text-brand underline">🛡️ {t.common.trust}</Link>
+        <details className="rounded-2xl bg-cream p-4">
+          <summary className="cursor-pointer font-bold">🚪 {t.parent.logout}</summary>
+          <form action={signOut.bind(null, lang)} className="mt-4 flex flex-col gap-3">
+            <p className="text-sm text-ink-soft">{t.parent.logoutHint}</p>
+            <button className="btn btn-ghost w-fit">{t.parent.logout}</button>
+          </form>
+        </details>
         <details className="rounded-2xl bg-cream p-4">
           <summary className="cursor-pointer font-bold text-danger">{t.parent.deleteAccount}</summary>
           <form action={deleteAccount.bind(null, lang)} className="mt-4 flex flex-col gap-3">

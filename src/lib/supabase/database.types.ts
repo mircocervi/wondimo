@@ -61,6 +61,19 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"beta_requests": {
+                  Row: {
+                    "created_at": string,"email": string,"locale": string,"notified_at": string | null
+                  }
+                  Insert: {
+                    "created_at"?: string,"email": string,"locale"?: string,"notified_at"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"email"?: string,"locale"?: string,"notified_at"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"challenges": {
                   Row: {
                     "completed_at": string | null,"created_at": string,"expires_at": string,"friendship_id": string,"from_child": string,"from_correct": number | null,"game_id": string,"id": string,"level": number,"seed": number,"to_child": string,"to_correct": number | null,"total": number

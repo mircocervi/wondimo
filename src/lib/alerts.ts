@@ -1,5 +1,6 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import { sendMail, siteUrl } from "@/lib/mail";
 import type { SafetyCategory, Verdict } from "@/lib/ai/safety";
 
 // IL GATEWAY DI ESCALATION: quando un bambino dice che sta male o che qualcuno gli fa del male,
@@ -52,7 +53,7 @@ const copy = {
 
 export function alertEmail(severity: "warning" | "urgent", locale: string) {
   const t = locale === "it" ? copy.it : copy.en;
-  const url = `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://app.wondimo.com"}/${locale === "it" ? "it" : "en"}/parent`;
+  const url = `${siteUrl()}/${locale === "it" ? "it" : "en"}/parent`;
   const text = `${t.hello}\n\n${t[severity].line}\n${t.open} ${url}\n\n${t.why}\n\nWondimo`;
   return { subject: t[severity].subject, text };
 }
@@ -72,7 +73,7 @@ export async function emailParent(parentId: string, alertId: string, severity: "
   const { count } = await admin.from("safety_alerts").select("id", { count: "exact", head: true }).eq("parent_id", parentId).gte("notified_at", since);
   if ((count ?? 0) > 0) return "throttled";
 
-  if (process.env.ALERT_EMAILS !== "on" || !process.env.BREVO_API_KEY) {
+  if (process.env.ALERT_EMAILS !== "on") {
     console.info(`[avviso] email al genitore NON inviata (ALERT_EMAILS spento): gravità ${severity}`);
     return "off";
   }
@@ -84,21 +85,7 @@ export async function emailParent(parentId: string, alertId: string, severity: "
   if (!to) return "failed";
   // l'email va nella lingua del genitore che la riceve (con gli amici può essere l'altra famiglia)
   const { subject, text } = alertEmail(severity, parent?.locale ?? locale ?? "it");
-  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    signal: AbortSignal.timeout(10_000),
-    headers: { "api-key": process.env.BREVO_API_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      sender: { email: process.env.ALERT_EMAIL_FROM ?? "noreply@wondimo.com", name: "Wondimo" },
-      to: [{ email: to }],
-      subject,
-      textContent: text,
-    }),
-  }).catch(() => null);
-  if (!res?.ok) {
-    console.error(`[avviso] invio email fallito: ${res?.status ?? "rete"}`);
-    return "failed";
-  }
+  if (!(await sendMail({ to, subject, text }))) return "failed";
   await admin.from("safety_alerts").update({ notified_at: new Date().toISOString() }).eq("id", alertId);
   return "sent";
 }

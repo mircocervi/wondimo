@@ -29,6 +29,8 @@
 - **Avvisi di sicurezza**: restano a 90 giorni; in più si registra quando è partita l'email al genitore e se l'avviso viene dalle regole fisse o dal classificatore. L'email di avviso non contiene dettagli.
 - **Disegni, mosaici, personaggi, melodie e storie** dei giochi di arte: non vengono né inviati né salvati; restano sul dispositivo (il disegno si può scaricare come immagine sul dispositivo stesso). Dei giochi si salva solo l'esito (gioco, stelle, durata), come per gli altri.
 
+- **Lista d'attesa della beta** (`beta_requests`, dal 30/11/2026): email e lingua di chi chiede l'accesso; cancellata alla decisione dell'amministratore o dopo 90 giorni. Le email invitate (`beta_invites`) restano finché dura la beta. ⚠️ DA DECIDERE la loro cancellazione alla fine della beta.
+
 ## 2. Procedure di cancellazione
 
 ### 2.1 Cancellazione di una conversazione (dal genitore)
