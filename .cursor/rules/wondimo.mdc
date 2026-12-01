@@ -1,0 +1,14 @@
+---
+description: Regole di progetto Wondimo (valgono sempre)
+alwaysApply: true
+---
+
+- Prima di iniziare leggi `HANDOFF.md` (punto della situazione), `CLAUDE.md` e `AGENTS.md`.
+- Repo **pubblico**: mai committare `.env`, chiavi o dati personali.
+- Lavoro su `dev`, Conventional Commits. Mai push su `main` né deploy in produzione senza richiesta esplicita.
+- Ogni chiamata AI passa da `src/lib/ai/openrouter.ts` (solo Mistral UE, ZDR). Mai inviare al modello identificativi del genitore o del bambino, nemmeno il soprannome.
+- Se cambiano modelli, provider, dati raccolti o conservazione: aggiorna `docs/compliance/` e `docs/compliance/public/`.
+- I livelli dei giochi sono suggerimenti al genitore: niente voti automatici o decisioni sulla classe (AI Act).
+- Id di argomenti e giochi stabili (stanno nel DB).
+- Next.js 16: API diverse da quelle note, leggi `node_modules/next/dist/docs/` prima di scrivere codice di routing.
+- Dopo modifiche: `npm test`, `npm run lint`, `npm run build`.
