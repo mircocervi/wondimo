@@ -2,7 +2,8 @@ import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { sendMail, siteUrl } from "@/lib/mail";
 
-// Beta su invito: lista d'attesa, avviso all'amministratore, approvazione.
+// Beta con attivazione manuale: chiunque crea l'account col codice, ma resta in attesa finché
+// l'amministratore non lo attiva. Avviso all'amministratore, approvazione, rifiuto.
 // Gli amministratori sono le email in ADMIN_EMAILS (separate da virgola), impostate su Vercel:
 // nessun indirizzo scritto nel codice, che è pubblico.
 
@@ -17,7 +18,8 @@ const betaMailOn = () => process.env.BETA_EMAILS === "on";
 /** Non più di 20 email all'amministratore all'ora, qualunque cosa succeda (difesa dallo spam). */
 const MAX_ADMIN_MAILS_PER_HOUR = 20;
 
-export async function requestAccess(rawEmail: string, locale: string) {
+/** Chiamata dalla pagina di attesa, quindi solo con email già verificata dal codice. */
+export async function requestAccess(rawEmail: string, locale: string, userId: string) {
   const email = rawEmail.trim().toLowerCase();
   const admin = supabaseAdmin();
   const { data: invited } = await admin.from("beta_invites").select("email").eq("email", email).maybeSingle();
@@ -25,7 +27,7 @@ export async function requestAccess(rawEmail: string, locale: string) {
 
   const { data: inserted } = await admin
     .from("beta_requests")
-    .upsert({ email, locale: locale === "en" ? "en" : "it" }, { onConflict: "email", ignoreDuplicates: true })
+    .upsert({ email, locale: locale === "en" ? "en" : "it", user_id: userId }, { onConflict: "email", ignoreDuplicates: true })
     .select("email");
   // già in lista: nessuna nuova email all'amministratore
   if (!inserted?.length) return "listed" as const;
@@ -41,8 +43,8 @@ export async function requestAccess(rawEmail: string, locale: string) {
           adminEmails().map((to) =>
             sendMail({
               to,
-              subject: `Wondimo: nuova richiesta di accesso (${email})`,
-              text: `Ciao,\n\n${email} vorrebbe entrare nella beta di Wondimo.\nRichieste in attesa: ${waiting ?? 1}.\n\nPer approvarla o rifiutarla: ${siteUrl()}/it/admin\n\nWondimo`,
+              subject: `Wondimo: nuovo utente da attivare (${email})`,
+              text: `Ciao,\n\n${email} ha creato un account su Wondimo ed è in attesa di attivazione.\nAccount in attesa: ${waiting ?? 1}.\n\nPer attivarlo o rifiutarlo: ${siteUrl()}/it/admin\n\nWondimo`,
             }),
           ),
         )
@@ -76,7 +78,12 @@ export async function approve(email: string, by: string) {
   return true;
 }
 
-/** Rifiuta: la richiesta viene cancellata, senza email. */
+/** Rifiuta: la richiesta viene cancellata, senza email, e con lei l'account mai attivato. */
 export async function refuse(email: string) {
-  await supabaseAdmin().from("beta_requests").delete().eq("email", email);
+  const admin = supabaseAdmin();
+  const { data: req } = await admin.from("beta_requests").select("user_id").eq("email", email).maybeSingle();
+  await admin.from("beta_requests").delete().eq("email", email);
+  const { data: invited } = await admin.from("beta_invites").select("email").eq("email", email).maybeSingle();
+  // Mai cancellare un account attivo: solo quello creato in attesa e non approvato.
+  if (req?.user_id && !invited) await admin.auth.admin.deleteUser(req.user_id);
 }

@@ -102,7 +102,9 @@
     "changeEmail": "Usa un'altra email",
     "adultsOnly": "Quest'area è riservata a genitori e tutori.",
     "inviteOnly": "Wondimo è in beta privata: per ora si entra solo su invito. Chiedici un invito!",
-    "inviteRequested": "Wondimo è in beta privata e per ora si entra solo su invito. Abbiamo messo la tua email in lista: ti scriviamo appena il tuo accesso è attivo."
+    "pendingTitle": "Account in attesa di attivazione",
+    "pendingText": "Wondimo è in beta e attiviamo gli account uno alla volta. Abbiamo ricevuto la tua richiesta per {email}: ti scriviamo appena il tuo accesso è attivo.",
+    "pendingOther": "Entra con un'altra email"
   },
   "onboarding": {
     "consentTitle": "Prima di iniziare",

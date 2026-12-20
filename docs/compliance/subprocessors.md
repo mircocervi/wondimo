@@ -88,7 +88,7 @@ Decisione del titolare: durante la beta di test si usano **solo OpenRouter e mod
 Configurazione: variabili `AI_CHAT_MODELS` e `AI_GUARD_MODELS` (vedi `src/lib/ai/openrouter.ts`).
 
 **Condizioni della beta (vincolanti):**
-- accesso solo su invito (`public.beta_invites`, hook `before_user_created`);
+- accesso solo su invito o dopo attivazione manuale dell'amministratore (`public.beta_invites`; dal 20/12/2026 l'account si crea liberamente ma resta bloccato, anche via RLS, finché non è attivato);
 - solo **dati di test** inseriti da adulti tester: nessun bambino reale finché non sono chiusi i blocchi su Mistral §2.2(c) e OpenRouter (DPF, termini 18+);
 - prima dell'apertura a bambini reali: scegliere un provider/self-hosting conforme e aggiornare RoPA, DPIA, ai-act.md e i testi pubblici.
 

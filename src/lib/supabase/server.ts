@@ -34,9 +34,26 @@ export function supabaseAdmin() {
   });
 }
 
-/** Genitore autenticato (verificato col server di auth) oppure null. */
-export async function currentParent() {
+/** Utente autenticato (verificato col server di auth), attivo o in attesa di attivazione, oppure null. */
+export async function currentUser() {
   const supabase = await supabaseServer();
   const { data } = await supabase.auth.getUser();
   return data.user ? { supabase, user: data.user } : null;
+}
+
+/** Account attivo: email tra gli invitati o approvati dall'amministratore (public.beta_invites). */
+export async function isActiveMember(email: string | null | undefined) {
+  if (!email) return false;
+  const { data } = await supabaseAdmin().from("beta_invites").select("email").eq("email", email.toLowerCase()).maybeSingle();
+  return !!data;
+}
+
+/**
+ * Genitore autenticato E attivato, oppure null. Chi si è registrato ma non è ancora stato
+ * attivato non passa da qui: vede solo la pagina di attesa (vedi /[lang]/pending).
+ */
+export async function currentParent() {
+  const session = await currentUser();
+  if (!session || !(await isActiveMember(session.user.email))) return null;
+  return session;
 }

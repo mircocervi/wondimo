@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { avatars } from "@/config/characters";
 import { grades } from "@/config/grades";
-import { currentParent, supabaseAdmin } from "@/lib/supabase/server";
+import { currentParent, currentUser, supabaseAdmin } from "@/lib/supabase/server";
 import { isUnlocked, isValidPin, lock, setUnlocked, verifyPin } from "@/lib/parent-gate";
 import { newInviteCode, ownsChild } from "@/lib/friends";
 
@@ -55,7 +55,8 @@ export async function lockParent(lang: string) {
 }
 
 export async function signOut(lang: string) {
-  const s = await currentParent();
+  // anche chi è in attesa di attivazione deve poter uscire
+  const s = await currentUser();
   await lock();
   await s?.supabase.auth.signOut();
   redirect(`/${lang}`);
