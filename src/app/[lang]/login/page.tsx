@@ -2,13 +2,15 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { appName, isLocale } from "@/config/app";
 import { getDictionary } from "@/i18n";
-import { currentParent } from "@/lib/supabase/server";
+import { currentParent, currentUser } from "@/lib/supabase/server";
 import { LoginForm } from "./login-form";
 
 export default async function LoginPage({ params }: PageProps<"/[lang]/login">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   if (await currentParent()) redirect(`/${lang}/onboarding`);
+  // Account creato ma non ancora attivato dall'amministratore.
+  if (await currentUser()) redirect(`/${lang}/pending`);
   const t = await getDictionary(lang);
 
   return (

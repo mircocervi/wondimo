@@ -69,9 +69,9 @@ export default async function Admin({ params, searchParams }: PageProps<"/[lang]
       </section>
 
       <section className="card flex flex-col gap-4 p-6">
-        <h2 className="font-display text-2xl font-bold">📬 Richieste di accesso</h2>
+        <h2 className="font-display text-2xl font-bold">📬 Account da attivare</h2>
         {!requests?.length ? (
-          <p className="text-ink-soft">Nessuna richiesta in attesa. 🌿</p>
+          <p className="text-ink-soft">Nessun account in attesa. 🌿</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {requests.map((r) => (
@@ -84,7 +84,7 @@ export default async function Admin({ params, searchParams }: PageProps<"/[lang]
                 </span>
                 <span className="flex gap-2">
                   <form action={approveRequest.bind(null, lang, r.email)}>
-                    <button className="btn btn-primary !min-h-11 !text-base">✔ Approva</button>
+                    <button className="btn btn-primary !min-h-11 !text-base">✔ Attiva</button>
                   </form>
                   <form action={refuseRequest.bind(null, lang, r.email)}>
                     <button className="btn btn-ghost !min-h-11 !text-base">✖ Rifiuta</button>
@@ -95,7 +95,7 @@ export default async function Admin({ params, searchParams }: PageProps<"/[lang]
           </ul>
         )}
         <p className="text-sm text-ink-soft">
-          Approvando, l&apos;email entra tra gli invitati e la persona riceve un&apos;email di benvenuto. Rifiutando, la richiesta viene cancellata senza avvisi. Le richieste non decise si cancellano da sole dopo 90 giorni.
+          Chiunque può creare un account col codice, ma finché non lo attivi vede solo la pagina di attesa. Attivando, l&apos;email entra tra gli invitati e la persona riceve un&apos;email di benvenuto. Rifiutando, la richiesta e l&apos;account vengono cancellati senza avvisi. Le richieste non decise escono dalla lista dopo 90 giorni (l&apos;account resta in attesa e torna in lista al prossimo accesso).
         </p>
       </section>
 

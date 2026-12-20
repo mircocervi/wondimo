@@ -54,7 +54,7 @@ If a child writes something that suggests strong sadness, fear, pain, bullying, 
 Alerts are **automatic**: they use fixed rules and an automatic check. **They may miss things and may raise false alarms.** They are an extra help, not a guarantee, and do not replace your attention. We undertake to keep them running, to test them before every release and to improve them.
 
 ## 7. What it costs
-Today Wondimo is in **private beta, free, by invitation**. If paid features arrive in future, price, duration, renewal and how to cancel will be shown **before** purchase, and no invitation to buy will ever be addressed to children. [⚠️ TO DEFINE before introducing payments: 14-day withdrawal and its exceptions, renewals, payment provider]
+Today Wondimo is in **private, free beta: anyone can sign up, but we activate each account ourselves**. If paid features arrive in future, price, duration, renewal and how to cancel will be shown **before** purchase, and no invitation to buy will ever be addressed to children. [⚠️ TO DEFINE before introducing payments: 14-day withdrawal and its exceptions, renewals, payment provider]
 
 ## 8. What we are responsible for
 We do not ask you for any indemnity or waiver. In particular:

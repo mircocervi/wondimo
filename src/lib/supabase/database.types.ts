@@ -63,13 +63,13 @@ isOneToOne: false
                   ]
                 },"beta_requests": {
                   Row: {
-                    "created_at": string,"email": string,"locale": string,"notified_at": string | null
+                    "created_at": string,"email": string,"locale": string,"notified_at": string | null,"user_id": string | null
                   }
                   Insert: {
-                    "created_at"?: string,"email": string,"locale"?: string,"notified_at"?: string | null
+                    "created_at"?: string,"email": string,"locale"?: string,"notified_at"?: string | null,"user_id"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"email"?: string,"locale"?: string,"notified_at"?: string | null
+                    "created_at"?: string,"email"?: string,"locale"?: string,"notified_at"?: string | null,"user_id"?: string | null
                   }
                   Relationships: [
                     
@@ -325,6 +325,8 @@ isOneToOne: false
           Functions: {
             "hook_before_user_created":
 { Args: { "event": Json }; Returns: Json
+                           },"is_active_member":
+{ Args: never; Returns: boolean
                            }
           }
           Enums: {

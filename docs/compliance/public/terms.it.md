@@ -54,7 +54,7 @@ Se un bambino scrive qualcosa che fa pensare a tristezza forte, paura, dolore, b
 Gli avvisi sono **automatici**: usano regole fisse e un controllo automatico. **Possono non accorgersi di tutto e possono dare falsi allarmi.** Sono un aiuto in più, non una garanzia e non sostituiscono la tua attenzione. Noi ci impegniamo a tenerli in funzione, a provarli prima di ogni rilascio e a migliorarli.
 
 ## 7. Quanto costa
-Oggi Wondimo è in **beta privata, gratuita, su invito**. Se in futuro ci saranno funzioni a pagamento, prezzo, durata, rinnovo e modo di disdire saranno indicati **prima** dell'acquisto, e nessun invito all'acquisto sarà mai rivolto ai bambini. [⚠️ DA DEFINIRE prima di introdurre pagamenti: recesso di 14 giorni e sue eccezioni, rinnovi, fornitore dei pagamenti]
+Oggi Wondimo è in **beta privata e gratuita: ci si registra liberamente, ma ogni account viene attivato da noi**. Se in futuro ci saranno funzioni a pagamento, prezzo, durata, rinnovo e modo di disdire saranno indicati **prima** dell'acquisto, e nessun invito all'acquisto sarà mai rivolto ai bambini. [⚠️ DA DEFINIRE prima di introdurre pagamenti: recesso di 14 giorni e sue eccezioni, rinnovi, fornitore dei pagamenti]
 
 ## 8. Di che cosa rispondiamo noi
 Non ti chiediamo alcuna "manleva". In particolare:

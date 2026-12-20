@@ -30,6 +30,7 @@
 - **Disegni, mosaici, personaggi, melodie e storie** dei giochi di arte: non vengono né inviati né salvati; restano sul dispositivo (il disegno si può scaricare come immagine sul dispositivo stesso). Dei giochi si salva solo l'esito (gioco, stelle, durata), come per gli altri.
 
 - **Lista d'attesa della beta** (`beta_requests`, dal 30/11/2026): email e lingua di chi chiede l'accesso; cancellata alla decisione dell'amministratore o dopo 90 giorni. Le email invitate (`beta_invites`) restano finché dura la beta. ⚠️ DA DECIDERE la loro cancellazione alla fine della beta.
+- **Account in attesa di attivazione** (dal 20/12/2026): chiunque può creare l'account col codice email, ma finché l'amministratore non lo attiva non può inserire né leggere dati (policy RLS restrittive `only active members`). Si conservano solo l'utente di Supabase Auth (email, date di accesso) e la riga `beta_requests` con il suo `user_id`. Rifiutando, l'account viene cancellato. ⚠️ DA DECIDERE una cancellazione automatica degli account mai attivati (oggi restano finché l'amministratore non decide; la riga in lista sparisce dopo 90 giorni e si ricrea al primo accesso successivo).
 
 ## 2. Procedure di cancellazione
 
