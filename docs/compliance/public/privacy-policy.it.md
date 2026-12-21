@@ -22,7 +22,7 @@ Mirco Cervi, [indirizzo], Italia — email: [EMAIL PRIVACY].
 
 | Cosa | Esempi | Perché | Base giuridica |
 |---|---|---|---|
-| **Il tuo account** | Email; se usi Google o Apple, l'identificativo dell'account; lingua; PIN dell'area genitore (salvato in forma cifrata e irreversibile) | Farti accedere e proteggere l'area genitore | Esecuzione del contratto (art. 6(1)(b) GDPR) |
+| **Il tuo account** | Email; se usi Google o Apple, l'identificativo dell'account; lingua; PIN dell'area genitore (salvato in forma cifrata e irreversibile); se attivi l'accesso con Face ID o impronta, la chiave pubblica della passkey, il tipo di dispositivo e le date di attivazione e ultimo uso. **Volto e impronta non lasciano mai il tuo dispositivo**: non li riceviamo | Farti accedere e proteggere l'area genitore | Esecuzione del contratto (art. 6(1)(b) GDPR) |
 | **Il tuo consenso** | Data, ora, versione dei testi accettati ed elenco delle conferme che hai spuntato | Dimostrare che hai dato il consenso | Obbligo legale / prova (art. 7(1) GDPR) |
 | **Il profilo del bambino** | Soprannome, avatar, classe o fascia d'età, mascotte scelta, le tue impostazioni | Adattare giochi e assistente all'età | Il tuo consenso come genitore (art. 6(1)(a) e art. 8 GDPR; art. 2-quinquies Codice privacy; art. 4 L. 132/2025 sull'accesso dei minori di 14 anni all'IA) e contratto |
 | **Giochi e progressi** | Giochi fatti, livelli, punteggi, tempo di gioco | Far giocare il bambino, mostrarti i progressi, suggerirti il livello successivo | Contratto |
@@ -103,7 +103,7 @@ Rispondiamo entro un mese. Scrivi a [EMAIL PRIVACY] dall'indirizzo email del tuo
 Usiamo cifratura dei dati in transito e a riposo, accesso separato per ogni famiglia, PIN per l'area genitore, autenticazione a più fattori per l'amministrazione, test di sicurezza dell'assistente IA prima di ogni rilascio. Nessun sistema è sicuro al 100%: se dovesse succedere qualcosa che mette a rischio i dati di tuo figlio, ti avviseremo.
 
 ## 10. Cookie
-Usiamo solo cookie e memoria del browser **tecnici**, necessari per mantenere l'accesso e ricordare lingua e profilo attivo. Nessun cookie di profilazione o di analisi di terze parti, quindi nessun banner di consenso.
+Usiamo solo cookie e memoria del browser **tecnici**, necessari per mantenere l'accesso e ricordare lingua, profilo attivo e, sui dispositivi dove lo scegli, lo sblocco dell'area genitori con Face ID. Nessun cookie di profilazione o di analisi di terze parti, quindi nessun banner di consenso.
 
 ## 11. Età e chi può usare il servizio
 L'account può essere creato solo da una persona **maggiorenne** che esercita la responsabilità genitoriale (o la tutela) sul bambino. Il servizio è pensato per bambini dalla scuola dell'infanzia alla 5ª primaria [⚠️ DA VERIFICARE se fino a 13 anni].

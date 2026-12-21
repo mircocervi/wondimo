@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { fmt } from "@/i18n/format";
+import { passkeyCancelled, passkeySupported, passkeyUnlockEnabled } from "@/lib/passkey-client";
+import { unlockWithPasskey } from "../parent/actions";
 import type { Dictionary } from "@/i18n";
 
 export function LoginForm({ lang, t, errorText }: { lang: string; t: Dictionary["login"]; errorText: string }) {
@@ -13,6 +15,26 @@ export function LoginForm({ lang, t, errorText }: { lang: string; t: Dictionary[
   const [step, setStep] = useState<"email" | "code">("email");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [canPasskey, setCanPasskey] = useState(false);
+
+  useEffect(() => {
+    passkeySupported().then(setCanPasskey);
+  }, []);
+
+  async function signInWithPasskey() {
+    setBusy(true);
+    setError(null);
+    const { data, error } = await supabaseBrowser().auth.signInWithPasskey();
+    if (error) {
+      setBusy(false);
+      if (!passkeyCancelled(error)) setError(t.passkeyError);
+      return;
+    }
+    // Su un dispositivo dove il genitore ha scelto Face ID al posto del PIN, apre anche l'area genitori.
+    if (data.user && passkeyUnlockEnabled(data.user.id)) await unlockWithPasskey(lang).catch(() => {});
+    router.replace(`/${lang}/onboarding`);
+    router.refresh();
+  }
 
   async function sendCode(e: React.FormEvent) {
     e.preventDefault();
@@ -62,6 +84,14 @@ export function LoginForm({ lang, t, errorText }: { lang: string; t: Dictionary[
         </label>
         {error && <p className="text-danger">{error}</p>}
         <button className="btn btn-primary" disabled={busy}>{t.send}</button>
+        {canPasskey && (
+          <>
+            <span className="text-center text-sm text-ink-soft">{t.or}</span>
+            <button type="button" className="btn btn-ghost" disabled={busy} onClick={signInWithPasskey}>
+              🙂 {t.passkey}
+            </button>
+          </>
+        )}
       </form>
     );
   }

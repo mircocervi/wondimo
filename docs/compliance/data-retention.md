@@ -14,7 +14,7 @@
 | Progressi dei giochi (dettaglio) | Supabase | 13 mesi, poi aggregato per profilo ⚠️ | Job | |
 | Progressi aggregati del profilo | Supabase | Durata del profilo | Cancellazione del profilo | |
 | Profilo del bambino | Supabase | Fino alla cancellazione da parte del genitore o alla chiusura dell'account | Cascade | |
-| Account del genitore | Supabase Auth + DB | Durata dell'account; inattività di 24 mesi → avviso a 23 mesi → cancellazione ⚠️ | Procedura di account deletion | |
+| Account del genitore (incluse le passkey: chiave pubblica, nome del dispositivo, date) | Supabase Auth + DB | Durata dell'account; inattività di 24 mesi → avviso a 23 mesi → cancellazione ⚠️ | Procedura di account deletion | |
 | Registro dei consensi | Supabase | Durata dell'account + 5 anni ⚠️ | Job | Serve come prova del consenso (art. 7(1)); valutare di conservare solo hash, versione e timestamp |
 | Eventi d'uso pseudonimi (statistiche) | Supabase | 13 mesi | Job | |
 | Aggregati anonimi | Supabase | Illimitata | — | k-anonimity ≥ 10 |

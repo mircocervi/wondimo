@@ -22,7 +22,7 @@ Mirco Cervi, [address], Italy. Email: [EMAIL PRIVACY].
 
 | What | Examples | Why | Legal basis (GDPR / UK GDPR) |
 |---|---|---|---|
-| **Your account** | Email; if you sign in with Google or Apple, your account identifier; language; parent-area PIN (stored only as an irreversible hash) | Let you sign in and protect the parent area | Performance of a contract (Art. 6(1)(b)) |
+| **Your account** | Email; if you sign in with Google or Apple, your account identifier; language; parent-area PIN (stored only as an irreversible hash); if you turn on Face ID or fingerprint sign-in, the passkey's public key, the device type and the dates it was added and last used. **Your face and fingerprint never leave your device**: we never receive them | Let you sign in and protect the parent area | Performance of a contract (Art. 6(1)(b)) |
 | **Your consent record** | Date, time, version of the texts you accepted and the list of confirmations you ticked | Prove that consent was given | Legal obligation / proof (Art. 7(1)) |
 | **Your child's profile** | Nickname, avatar, school year or age band, chosen mascot, your settings | Tailor games and the assistant to your child's age | Your consent as parent (Art. 6(1)(a) and Art. 8; in Italy also Art. 2-quinquies Privacy Code and Art. 4 Law 132/2025 on under-14s accessing AI) and contract |
 | **Games and progress** | Games played, levels, scores, play time | Let your child play, show you progress, suggest the next level | Contract |
@@ -103,7 +103,7 @@ We reply within one month. Write to [EMAIL PRIVACY] from your account email addr
 We use encryption in transit and at rest, strict separation between families, a PIN for the parent area, multi-factor authentication for administration, and safety testing of the AI assistant before every release. No system is 100% secure. If something happens that puts your child's data at risk, we will tell you.
 
 ## 10. Cookies
-We only use **technical** cookies and browser storage, needed to keep you signed in and to remember language and active profile. No profiling or third-party analytics cookies, so there is no consent banner.
+We only use **technical** cookies and browser storage, needed to keep you signed in and to remember language, active profile and, on the devices where you choose it, unlocking the parent area with Face ID. No profiling or third-party analytics cookies, so there is no consent banner.
 
 ## 11. Age and who can use the service
 An account can only be created by an **adult** who holds parental responsibility (or guardianship) for the child. The service is designed for children from pre-school to the end of primary school (around age 11) [⚠️ DA VERIFICARE whether up to 13]. **The service is not currently offered in the United States.**

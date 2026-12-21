@@ -49,6 +49,30 @@ export async function unlockParent(lang: string, pin: string): Promise<"ok" | "w
   return lockNow ? "locked" : "wrong";
 }
 
+// Metodi di accesso che contano come "Face ID appena usato" nel claim `amr` del token.
+const PASSKEY_AMR = new Set(["passkey"]);
+const PASSKEY_MAX_AGE_SECONDS = 120;
+
+/**
+ * Sblocco con Face ID: il browser ha appena fatto `signInWithPasskey()`, quindi il token della
+ * sessione riporta un accesso con passkey di pochi secondi fa. Il server lo verifica sul token
+ * firmato, non si fida del client.
+ */
+export async function unlockWithPasskey(lang: string): Promise<"ok" | "failed"> {
+  const s = await currentParent();
+  if (!s) redirect(`/${lang}/login`);
+  const { data } = await s.supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (!claims || claims.sub !== s.user.id) return "failed";
+  const now = Date.now() / 1000;
+  const fresh = (claims.amr ?? []).some(
+    (e) => typeof e === "object" && PASSKEY_AMR.has(e.method) && now - e.timestamp < PASSKEY_MAX_AGE_SECONDS,
+  );
+  if (!fresh) return "failed";
+  await setUnlocked(s.user.id);
+  return "ok";
+}
+
 export async function lockParent(lang: string) {
   await lock();
   redirect(`/${lang}/play`);

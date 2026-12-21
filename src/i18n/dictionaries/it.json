@@ -104,7 +104,10 @@
     "inviteOnly": "Wondimo è in beta privata: per ora si entra solo su invito. Chiedici un invito!",
     "pendingTitle": "Account in attesa di attivazione",
     "pendingText": "Wondimo è in beta e attiviamo gli account uno alla volta. Abbiamo ricevuto la tua richiesta per {email}: ti scriviamo appena il tuo accesso è attivo.",
-    "pendingOther": "Entra con un'altra email"
+    "pendingOther": "Entra con un'altra email",
+    "or": "oppure",
+    "passkey": "Accedi con Face ID o impronta",
+    "passkeyError": "Accesso non riuscito. Se non hai ancora attivato Face ID su questo dispositivo, entra con il codice e attivalo dall'area genitori."
   },
   "onboarding": {
     "consentTitle": "Prima di iniziare",
@@ -421,7 +424,22 @@
     "consentItems": "{n} conferme registrate",
     "consentWithdraw": "Puoi revocare i consensi in qualsiasi momento: spegnendo la chat dal profilo di un figlio, oppure eliminando un profilo o l'account qui sotto.",
     "admin": "Amministrazione",
-    "logoutHint": "Disconnette il tuo account da questo dispositivo: per rientrare, a te e ai bambini, servirà di nuovo il codice via email. Per tornare ai giochi usa invece «Esci dall'area genitori»."
+    "logoutHint": "Disconnette il tuo account da questo dispositivo: per rientrare, a te e ai bambini, servirà di nuovo il codice via email. Per tornare ai giochi usa invece «Esci dall'area genitori».",
+    "unlockPasskey": "Sblocca con Face ID",
+    "passkeyFailed": "Sblocco con Face ID non riuscito. Usa il PIN.",
+    "passkeyTitle": "Accesso rapido",
+    "passkeyText": "Con Face ID, Touch ID o l'impronta entri in Wondimo senza codice via email e, sui dispositivi che scegli, sblocchi l'area genitori senza PIN. Il volto e l'impronta restano sul dispositivo: Wondimo conserva solo una chiave pubblica.",
+    "passkeyAdd": "Attiva su questo dispositivo",
+    "passkeyAdded": "Fatto! Dalla prossima volta puoi entrare con Face ID.",
+    "passkeyAddFailed": "Attivazione non riuscita. Riprova.",
+    "passkeyUnsupported": "Questo browser non supporta Face ID o l'impronta per l'accesso.",
+    "passkeyList": "Dispositivi attivi",
+    "passkeyNone": "Nessun dispositivo attivo.",
+    "passkeyCreated": "attivata il {date}",
+    "passkeyLastUsed": "ultimo uso {date}",
+    "passkeyRemove": "Rimuovi",
+    "passkeyUnlockHere": "Su questo dispositivo usa Face ID anche al posto del PIN",
+    "passkeyUnlockHint": "Non attivarlo sul tablet dei bambini se conoscono il codice di sblocco del dispositivo: il codice vale come Face ID."
   },
   "trustPage": {
     "title": "Fiducia e sicurezza",
