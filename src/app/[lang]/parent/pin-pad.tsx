@@ -1,17 +1,41 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { unlockParent } from "./actions";
+import { supabaseBrowser } from "@/lib/supabase/client";
+import { passkeyCancelled, passkeySupported, passkeyUnlockEnabled } from "@/lib/passkey-client";
+import { unlockParent, unlockWithPasskey } from "./actions";
 
-type Props = { lang: string; t: { title: string; enterPin: string; wrongPin: string; locked: string; back: string } };
+type Props = {
+  lang: string;
+  userId: string;
+  t: { title: string; enterPin: string; wrongPin: string; locked: string; back: string; unlockPasskey: string; passkeyFailed: string };
+};
 
-export function PinPad({ lang, t }: Props) {
+export function PinPad({ lang, userId, t }: Props) {
   const router = useRouter();
   const [pin, setPin] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const [canPasskey, setCanPasskey] = useState(false);
+
+  useEffect(() => {
+    if (passkeyUnlockEnabled(userId)) passkeySupported().then(setCanPasskey);
+  }, [userId]);
+
+  function unlockPasskey() {
+    setMessage(null);
+    start(async () => {
+      const { error } = await supabaseBrowser().auth.signInWithPasskey();
+      if (error) {
+        if (!passkeyCancelled(error)) setMessage(t.passkeyFailed);
+        return;
+      }
+      if ((await unlockWithPasskey(lang)) === "ok") router.refresh();
+      else setMessage(t.passkeyFailed);
+    });
+  }
 
   function press(d: string) {
     if (pending) return;
@@ -56,6 +80,11 @@ export function PinPad({ lang, t }: Props) {
           ),
         )}
       </div>
+      {canPasskey && (
+        <button onClick={unlockPasskey} className="btn btn-primary" disabled={pending}>
+          🙂 {t.unlockPasskey}
+        </button>
+      )}
       <Link href={`/${lang}/play`} className="text-ink-soft underline">{t.back}</Link>
     </main>
   );

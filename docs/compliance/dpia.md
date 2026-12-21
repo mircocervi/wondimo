@@ -192,3 +192,17 @@ Consenso del genitore (art. 6.1.a e art. 8 GDPR), raccolto per ciascuna amicizia
 | R-B7 | Disegni o storie con dati personali | Basso | Non lasciano il dispositivo; le storie si raccontano a voce a chi è vicino, senza microfono |
 
 **Conclusione.** Nessun nuovo fornitore di AI. Resta valida la limitazione "solo dati di test" finché non sono chiusi i punti bloccanti sui fornitori. ⚠️ DA RIVEDERE dal DPO insieme alla bozza delle condizioni d'uso.
+
+## Addendum C — Accesso con passkey (21/12/2026)
+
+Il genitore può attivare, dall'area genitori già sbloccata dal PIN, l'accesso con **passkey** (Face ID, Touch ID, impronta, Windows Hello) tramite Supabase Auth. Serve a entrare senza codice via email e, sui dispositivi scelti, a sbloccare l'area genitori senza PIN.
+
+**Dati.** Solo chiave pubblica e identificativo della credenziale, nome del dispositivo, date di creazione e ultimo uso. La verifica biometrica avviene sul dispositivo: Wondimo e Supabase non ricevono dati biometrici. Nessun nuovo fornitore, nessun dato del bambino.
+
+| # | Rischio | Valutazione | Misure |
+|---|---|---|---|
+| R-C1 | Il bambino sblocca l'area genitori con il codice del dispositivo (che sostituisce Face ID) | Medio | Lo sblocco con passkey è disattivato per default e va scelto dispositivo per dispositivo; avviso esplicito di non attivarlo sul tablet dei bambini; il PIN resta sempre disponibile |
+| R-C2 | Sblocco forzato senza passkey reale | Basso | Il server accetta lo sblocco solo se il token firmato da Supabase riporta un accesso con passkey degli ultimi 2 minuti per lo stesso utente |
+| R-C3 | Funzione in beta presso Supabase (API sperimentale) | Basso | Il codice via email resta sempre disponibile; le passkey si possono rimuovere dall'area genitori |
+
+**Conclusione.** Rischio residuo basso; nessuna consultazione preventiva necessaria. ⚠️ DA RIVEDERE dal DPO insieme agli altri addendum.

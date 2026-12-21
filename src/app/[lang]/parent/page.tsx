@@ -8,6 +8,7 @@ import { daysAgo, parentArea } from "@/lib/parent-area";
 import { isAdmin } from "@/lib/beta";
 import { PinPad } from "./pin-pad";
 import { FriendsPanel } from "./friends-panel";
+import { PasskeyPanel, type PasskeyKey } from "./passkey-panel";
 import { deleteAccount, lockParent, markAlertSeen, signOut, updateSettings } from "./actions";
 
 export default async function ParentHome({ params, searchParams }: PageProps<"/[lang]/parent">) {
@@ -18,7 +19,21 @@ export default async function ParentHome({ params, searchParams }: PageProps<"/[
   const { supabase, parent, children, unlocked, user } = await parentArea(lang);
 
   if (!unlocked) {
-    return <PinPad lang={lang} t={{ title: t.parent.title, enterPin: t.parent.enterPin, wrongPin: t.parent.wrongPin, locked: t.parent.locked, back: t.common.back }} />;
+    return (
+      <PinPad
+        lang={lang}
+        userId={user.id}
+        t={{
+          title: t.parent.title,
+          enterPin: t.parent.enterPin,
+          wrongPin: t.parent.wrongPin,
+          locked: t.parent.locked,
+          back: t.common.back,
+          unlockPasskey: t.parent.unlockPasskey,
+          passkeyFailed: t.parent.passkeyFailed,
+        }}
+      />
+    );
   }
 
   const since = daysAgo(7);
@@ -146,6 +161,12 @@ export default async function ParentHome({ params, searchParams }: PageProps<"/[
           <button className="btn btn-primary w-fit">{t.common.save}</button>
         </form>
       </section>
+
+      <PasskeyPanel
+        lang={lang}
+        userId={user.id}
+        t={Object.fromEntries(Object.entries(t.parent).filter(([k]) => k.startsWith("passkey"))) as Record<PasskeyKey, string>}
+      />
 
       <section className="card flex flex-col gap-3 p-6">
         <h2 className="font-display text-2xl font-bold">✅ {t.parent.consents}</h2>

@@ -9,7 +9,7 @@
 |---|---|---|
 | Mirco Cervi (persona fisica, Italia) | Titolare (art. 4(7)) | ⚠️ DA VERIFICARE: se l'attività passa a una società, vanno aggiornati: tutti i documenti pubblici, il RoPA, la DPIA, i DPA con i fornitori (cessione/novazione), gli account dei fornitori, l'email di contatto. |
 | Vercel Inc. | Responsabile (art. 28) | Hosting Next.js, funzioni server. |
-| Supabase Inc. | Responsabile (art. 28) | Database Postgres, autenticazione genitore. |
+| Supabase Inc. | Responsabile (art. 28) | Database Postgres, autenticazione genitore (codice via email e, dal 21/12/2026, passkey: solo chiavi pubbliche, nessun dato biometrico). |
 | OpenRouter Inc. | Responsabile (art. 28) | Gateway verso i modelli LLM. |
 | Mistral AI SAS | Sub-responsabile (di OpenRouter) oppure responsabile diretto, se si passa all'API Mistral senza gateway | Inferenza LLM, trascrizione vocale (Voxtral), moderazione. |
 | Brevo (Sendinblue SAS, Francia) | Responsabile (art. 28) | Email transazionali: codici di accesso (via SMTP di Supabase, `supabase/config.toml`) e, dal 29/11/2026, **email di avviso al genitore** inviate dal nostro server (`src/lib/alerts.ts`). L'email di avviso è neutra: nessun nome, nessun dettaglio, solo l'invito ad aprire l'area genitori. Parte solo con `ALERT_EMAILS=on`. ⚠️ DA VERIFICARE: DPA firmato, regione di elaborazione, conservazione dei log di invio. |

@@ -104,7 +104,10 @@
     "inviteOnly": "Wondimo is in private beta: access is by invitation only for now. Ask us for an invite!",
     "pendingTitle": "Account waiting for activation",
     "pendingText": "Wondimo is in beta and we activate accounts one at a time. We've received your request for {email}: we'll write to you as soon as your access is active.",
-    "pendingOther": "Sign in with another email"
+    "pendingOther": "Sign in with another email",
+    "or": "or",
+    "passkey": "Sign in with Face ID or fingerprint",
+    "passkeyError": "Sign-in failed. If you haven't turned on Face ID on this device yet, sign in with the code and turn it on from the parent area."
   },
   "onboarding": {
     "consentTitle": "Before we start",
@@ -421,7 +424,22 @@
     "consentItems": "{n} confirmations on record",
     "consentWithdraw": "You can withdraw your consents at any time: by switching the chat off in a child's profile, or by deleting a profile or the account below.",
     "admin": "Admin",
-    "logoutHint": "Signs your account out of this device: you and the children will need a new email code to get back in. To go back to the games, use «Leave the parent area» instead."
+    "logoutHint": "Signs your account out of this device: you and the children will need a new email code to get back in. To go back to the games, use «Leave the parent area» instead.",
+    "unlockPasskey": "Unlock with Face ID",
+    "passkeyFailed": "Face ID unlock failed. Please use your PIN.",
+    "passkeyTitle": "Quick sign-in",
+    "passkeyText": "With Face ID, Touch ID or your fingerprint you sign in to Wondimo without an email code and, on the devices you choose, unlock the parent area without your PIN. Your face and fingerprint never leave the device: Wondimo only stores a public key.",
+    "passkeyAdd": "Turn on for this device",
+    "passkeyAdded": "Done! Next time you can sign in with Face ID.",
+    "passkeyAddFailed": "Could not turn it on. Please try again.",
+    "passkeyUnsupported": "This browser does not support Face ID or fingerprint sign-in.",
+    "passkeyList": "Active devices",
+    "passkeyNone": "No active devices.",
+    "passkeyCreated": "added on {date}",
+    "passkeyLastUsed": "last used {date}",
+    "passkeyRemove": "Remove",
+    "passkeyUnlockHere": "On this device, also use Face ID instead of the PIN",
+    "passkeyUnlockHint": "Don't turn this on for your children's tablet if they know its unlock code: the code works like Face ID."
   },
   "trustPage": {
     "title": "Trust & Safety",
